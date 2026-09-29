@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Kezdőlap - FitTrack</title>
+    <link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="indexstyle.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo" onclick="window.location.href='index.html'">
+            <div class="logo-icon">F</div>FitTrack
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Kezdőlap</a></li>
+                <li><a href="edzesnaplo.html">Edzésnapló</a></li>
+                <li><a href="statisztikak.html">Statisztikák</a></li>
+                <li><a href="gyakorlatok.html">Gyakorlatok</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions"><button class="btn-primary" id="newWorkout">+ Új Edzés</button>
+            <div class="avatar" onclick="window.location.href='login.html'">PFP</div>
+        </div>
+    </header>
+    <main class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header"><span class="stat-title">Heti edzés cél</span>
+                    <div class="stat-icon">🏋️</div>
+                </div>
+                <div class="stat-value">4 / 5 edzés</div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header"><span class="stat-title">Összes megmozgatott súly</span>
+                    <div class="stat-icon">⚡</div>
+                </div>
+                <div class="stat-value">14,250 kg</div><span class="stat-subtext">+12% a múlt héthez képest</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header"><span class="stat-title">Aktív Széria</span>
+                    <div class="stat-icon">🔥</div>
+                </div>
+                <div class="stat-value">5 Hét</div><span class="stat-subtext">Legjobb eredmény: 8 hét</span>
+            </div>
+        </div>
+        <div class="main-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <h2>Mai Edzés: Mell & Tricepsz</h2>
+                        <p>Kezdés: 17:30 • Időtartam: 00:42:15</p>
+                    </div>
+                    <div class="badge-live">Folyamatban</div>
+                </div>
+                <div class="exercise-block">
+                    <div class="exercise-header"><span class="exercise-name">1. Fekvenyomás rúddal</span><span
+                            class="exercise-history-tag">Előző: 85kg × 8</span></div>
+                    <table class="sets-table">
+                        <thead>
+                            <tr>
+                                <th>SOROZAT</th>
+                                <th>ELŐZŐ</th>
+                                <th>KG</th>
+                                <th>ISMT.</th>
+                                <th>KÉSZ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>80 kg × 10</td>
+                                <td><input class="set-input" value="80"></td>
+                                <td><input class="set-input" value="10"></td>
+                                <td><button class="btn-check completed">✓</button></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>85 kg × 8</td>
+                                <td><input class="set-input" value="85"></td>
+                                <td><input class="set-input" value="8"></td>
+                                <td><button class="btn-check completed">✓</button></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>90 kg × 6</td>
+                                <td><input class="set-input" value="90"></td>
+                                <td><input class="set-input" value="6"></td>
+                                <td><button class="btn-check">✓</button></td>
+                            </tr>
+                        </tbody>
+                    </table><button class="btn-add-set">+ Sorozat Hozzáadása</button>
+                </div>
+                <div class="exercise-block">
+                    <div class="exercise-header"><span class="exercise-name">2. Ferdepados Kézisúlyzós
+                            Nyomás</span><span class="exercise-history-tag">Előző: 28kg × 10</span></div>
+                    <table class="sets-table">
+                        <thead>
+                            <tr>
+                                <th>SOROZAT</th>
+                                <th>ELŐZŐ</th>
+                                <th>KG</th>
+                                <th>ISMT.</th>
+                                <th>KÉSZ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>28 kg × 10</td>
+                                <td><input class="set-input" value="30"></td>
+                                <td><input class="set-input" value="10"></td>
+                                <td><button class="btn-check">✓</button></td>
+                            </tr>
+                        </tbody>
+                    </table><button class="btn-add-set">+ Sorozat Hozzáadása</button>
+                </div>
+                <button class="btn-finish-workout" onclick="alert('Az edzés mentve!')">Edzés Befejezése &
+                    Mentés</button>
+            </div>
+            <div>
+                <div class="card widget">
+                    <h3>Fekvenyomás Fejlődés (1RM)</h3>
+                    <p>Elmúlt 3 hónap</p>
+                    <div class="chart-container"><svg width="100%" height="100%" viewBox="0 0 300 120">
+                            <path d="M0 100 Q60 80,120 85 T240 40 T300 20" stroke="#6C5CE7" stroke-width="3"
+                                fill="none" />
+                            <circle cx="300" cy="20" r="5" fill="#00B894" />
+                        </svg></div>
+                </div>
+                <div class="card widget">
+                    <h3>Legutóbbi Edzések</h3>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <div class="history-info">
+                                <h4>Hát & Bicepsz Nap</h4>
+                                <p>Tegnap • 58 perc</p>
+                            </div><span class="history-badge">5,400 kg</span>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-info">
+                                <h4>Láb Nap</h4>
+                                <p>Hétfő • 1 óra 15 perc</p>
+                            </div><span class="history-badge">7,850 kg</span>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-info">
+                                <h4>Váll & Has Nap</h4>
+                                <p>Szombat • 45 perc</p>
+                            </div><span class="history-badge">3,200 kg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <h2>Új edzés indítása</h2>
+            <p class="muted">Válaszd ki az edzés típusát.</p><select class="select" style="width:100%;margin-top:12px">
+                <option>Mell & Tricepsz</option>
+                <option>Hát & Bicepsz</option>
+                <option>Láb</option>
+                <option>Váll & Has</option>
+            </select>
+            <div class="modal-actions"><button class="btn-secondary" id="close">Mégse</button><button
+                    class="btn-primary" onclick="location.href='index.html'">Edzés indítása</button></div>
+        </div>
+    </div>
+    <script>
+        const m = document.getElementById('modal'); document.getElementById('newWorkout')?.addEventListener('click', () => m.classList.add('show')); document.getElementById('close')?.addEventListener('click', () => m.classList.remove('show'));
+        document.querySelectorAll('.btn-check').forEach(b => b.addEventListener('click', () => b.classList.toggle('completed')));
+        document.querySelectorAll('.btn-add-set').forEach(b => b.addEventListener('click', () => {let t = b.previousElementSibling.querySelector('tbody'), n = t.rows.length + 1, r = t.insertRow(); r.innerHTML = '<td><b>' + n + '</b></td><td style="color:var(--text-muted)">—</td><td><input class="set-input" value="0"></td><td><input class="set-input" value="0"></td><td><button class="btn-check">✓</button></td>'; r.querySelector('.btn-check').onclick = () => r.querySelector('.btn-check').classList.toggle('completed')}));
+    </script>
+</body>
+
+</html>

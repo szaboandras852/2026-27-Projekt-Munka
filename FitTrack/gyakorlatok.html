@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gyakorlatok - FitTrack</title>
+    <link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="gyakorlatokstyle.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo" onclick="window.location.href='index.html'">
+            <div class="logo-icon">F</div>FitTrack
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Kezdőlap</a></li>
+                <li><a href="edzesnaplo.html">Edzésnapló</a></li>
+                <li><a href="statisztikak.html">Statisztikák</a></li>
+                <li><a href="gyakorlatok.html">Gyakorlatok</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions"><button class="btn-primary" id="newWorkout">+ Új Edzés</button>
+            <div class="avatar" onclick="window.location.href='login.html'">PFP</div>
+        </div>
+    </header>
+    <main class="container">
+        <h1 class="page-title">Gyakorlatok</h1>
+        <p class="page-subtitle">Keresd meg a gyakorlatokat izomcsoport szerint.</p>
+        <div class="toolbar"><input id="eq" class="input" placeholder="Gyakorlat keresése..."><select id="ef"
+                class="select">
+                <option value="">Minden izomcsoport</option>
+                <option>Mell</option>
+                <option>Hát</option>
+                <option>Láb</option>
+                <option>Váll</option>
+                <option>Kar</option>
+            </select></div>
+        <div class="exercise-list" id="elist">
+            <div class="exercise-card" data-m="Mell">
+                <h3>Fekvenyomás rúddal</h3>
+                <p>Mell • alapgyakorlat</p><span class="tag">Mell</span>
+            </div>
+            <div class="exercise-card" data-m="Mell">
+                <h3>Ferdepados kézisúlyzós nyomás</h3>
+                <p>Mell • felső mellizom</p><span class="tag">Mell</span>
+            </div>
+            <div class="exercise-card" data-m="Hát">
+                <h3>Lehúzás mellhez</h3>
+                <p>Hát • széles hátizom</p><span class="tag">Hát</span>
+            </div>
+            <div class="exercise-card" data-m="Hát">
+                <h3>Evezés rúddal</h3>
+                <p>Hát • hátvastagság</p><span class="tag">Hát</span>
+            </div>
+            <div class="exercise-card" data-m="Láb">
+                <h3>Guggolás</h3>
+                <p>Láb • alapgyakorlat</p><span class="tag">Láb</span>
+            </div>
+            <div class="exercise-card" data-m="Láb">
+                <h3>Lábtoló</h3>
+                <p>Láb • comb és farizom</p><span class="tag">Láb</span>
+            </div>
+            <div class="exercise-card" data-m="Váll">
+                <h3>Vállból nyomás</h3>
+                <p>Váll • alapgyakorlat</p><span class="tag">Váll</span>
+            </div>
+            <div class="exercise-card" data-m="Kar">
+                <h3>Bicepsz állva rúddal</h3>
+                <p>Kar • bicepsz</p><span class="tag">Kar</span>
+            </div>
+        </div>
+        <script>function efun() {document.querySelectorAll('.exercise-card').forEach(c => c.style.display = c.innerText.toLowerCase().includes(eq.value.toLowerCase()) && (!ef.value || c.dataset.m === ef.value) ? '' : 'none')} eq.oninput = efun; ef.onchange = efun;</script>
+    </main>
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <h2>Új edzés indítása</h2>
+            <p class="muted">Válaszd ki az edzés típusát.</p><select class="select" style="width:100%;margin-top:12px">
+                <option>Mell & Tricepsz</option>
+                <option>Hát & Bicepsz</option>
+                <option>Láb</option>
+                <option>Váll & Has</option>
+            </select>
+            <div class="modal-actions"><button class="btn-secondary" id="close">Mégse</button><button
+                    class="btn-primary" onclick="location.href='index.html'">Edzés indítása</button></div>
+        </div>
+    </div>
+    <script>
+        const m = document.getElementById('modal'); document.getElementById('newWorkout')?.addEventListener('click', () => m.classList.add('show')); document.getElementById('close')?.addEventListener('click', () => m.classList.remove('show'));
+        document.querySelectorAll('.btn-check').forEach(b => b.addEventListener('click', () => b.classList.toggle('completed')));
+        document.querySelectorAll('.btn-add-set').forEach(b => b.addEventListener('click', () => {let t = b.previousElementSibling.querySelector('tbody'), n = t.rows.length + 1, r = t.insertRow(); r.innerHTML = '<td><b>' + n + '</b></td><td style="color:var(--text-muted)">—</td><td><input class="set-input" value="0"></td><td><input class="set-input" value="0"></td><td><button class="btn-check">✓</button></td>'; r.querySelector('.btn-check').onclick = () => r.querySelector('.btn-check').classList.toggle('completed')}));
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Statisztikák - FitTrack</title>
+    <link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="statisztikakstyle.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo" onclick="window.location.href='index.html'">
+            <div class="logo-icon">F</div>FitTrack
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Kezdőlap</a></li>
+                <li><a href="edzesnaplo.html">Edzésnapló</a></li>
+                <li><a href="statisztikak.html">Statisztikák</a></li>
+                <li><a href="gyakorlatok.html">Gyakorlatok</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions"><button class="btn-primary" id="newWorkout">+ Új Edzés</button>
+            <div class="avatar" onclick="window.location.href='login.html'">PFP</div>
+        </div>
+    </header>
+    <main class="container">
+        <h1 class="page-title">Statisztikák</h1>
+        <p class="page-subtitle">Kövesd a fejlődésed és a teljesítményed.</p>
+        <div class="grid-3" style="margin-top:20px">
+            <div class="stat-card"><span class="stat-title">Heti volumen</span>
+                <div class="big-number">22 550 kg</div><span class="success">+12% ↗</span>
+            </div>
+            <div class="stat-card"><span class="stat-title">Edzések ebben a hónapban</span>
+                <div class="big-number">18</div><span class="success">+3 az előző hónaphoz képest</span>
+            </div>
+            <div class="stat-card"><span class="stat-title">Legjobb fekvenyomás</span>
+                <div class="big-number">95 kg</div><span class="success">1RM becslés</span>
+            </div>
+        </div>
+        <div class="grid-2" style="margin-top:20px">
+            <div class="card">
+                <h2>Heti megmozgatott súly</h2>
+                <p class="muted">Az elmúlt 8 hét</p>
+                <div style="margin-top:20px">
+                    <p>1. hét</p>
+                    <div class="bar" style="margin-bottom:14px"><span style="width:56%"></span></div>
+                    <p>2. hét</p>
+                    <div class="bar" style="margin-bottom:14px"><span style="width:62%"></span></div>
+                    <p>3. hét</p>
+                    <div class="bar" style="margin-bottom:14px"><span style="width:68%"></span></div>
+                    <p>4. hét</p>
+                    <div class="bar" style="margin-bottom:14px"><span style="width:74%"></span></div>
+                    <p>5. hét</p>
+                    <div class="bar" style="margin-bottom:14px"><span style="width:80%"></span></div>
+                    <p>6. hét</p>
+                    <div class="bar" style="margin-bottom:14px"><span style="width:86%"></span></div>
+                    <p>7. hét</p>
+                    <div class="bar" style="margin-bottom:14px"><span style="width:92%"></span></div>
+                    <p>8. hét</p>
+                    <div class="bar" style="margin-bottom:14px"><span style="width:98%"></span></div>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Fő gyakorlatok fejlődése</h2>
+                <p class="muted">Becsült 1RM</p>
+                <div class="table-wrap" style="margin-top:18px">
+                    <table class="data-table">
+                        <tr>
+                            <th>GYAKORLAT</th>
+                            <th>KEZDET</th>
+                            <th>MOST</th>
+                            <th>VÁLTOZÁS</th>
+                        </tr>
+                        <tr>
+                            <td>Fekvenyomás</td>
+                            <td>80 kg</td>
+                            <td>95 kg</td>
+                            <td class="success">+18.8%</td>
+                        </tr>
+                        <tr>
+                            <td>Guggolás</td>
+                            <td>100 kg</td>
+                            <td>120 kg</td>
+                            <td class="success">+20%</td>
+                        </tr>
+                        <tr>
+                            <td>Felhúzás</td>
+                            <td>120 kg</td>
+                            <td>145 kg</td>
+                            <td class="success">+20.8%</td>
+                        </tr>
+                        <tr>
+                            <td>Vállból nyomás</td>
+                            <td>50 kg</td>
+                            <td>60 kg</td>
+                            <td class="success">+20%</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <h2>Új edzés indítása</h2>
+            <p class="muted">Válaszd ki az edzés típusát.</p><select class="select" style="width:100%;margin-top:12px">
+                <option>Mell & Tricepsz</option>
+                <option>Hát & Bicepsz</option>
+                <option>Láb</option>
+                <option>Váll & Has</option>
+            </select>
+            <div class="modal-actions"><button class="btn-secondary" id="close">Mégse</button><button
+                    class="btn-primary" onclick="location.href='index.html'">Edzés indítása</button></div>
+        </div>
+    </div>
+    <script>
+        const m = document.getElementById('modal'); document.getElementById('newWorkout')?.addEventListener('click', () => m.classList.add('show')); document.getElementById('close')?.addEventListener('click', () => m.classList.remove('show'));
+        document.querySelectorAll('.btn-check').forEach(b => b.addEventListener('click', () => b.classList.toggle('completed')));
+        document.querySelectorAll('.btn-add-set').forEach(b => b.addEventListener('click', () => {let t = b.previousElementSibling.querySelector('tbody'), n = t.rows.length + 1, r = t.insertRow(); r.innerHTML = '<td><b>' + n + '</b></td><td style="color:var(--text-muted)">—</td><td><input class="set-input" value="0"></td><td><input class="set-input" value="0"></td><td><button class="btn-check">✓</button></td>'; r.querySelector('.btn-check').onclick = () => r.querySelector('.btn-check').classList.toggle('completed')}));
+    </script>
+</body>
+
+</html>
