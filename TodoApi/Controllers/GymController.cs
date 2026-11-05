@@ -1,5 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using TodoApi.Models;
+using MySQL;
+using System;
+using System.IO;
+using System.Text;
+using Service;
 
 namespace TodoApi.Controllers;
 
@@ -7,11 +12,13 @@ namespace TodoApi.Controllers;
 [Route("/api/gym")]
 public class GymController : ControllerBase
 {
-    private readonly GymContext gymContext;
+    private readonly GymContext gymContextOrg;
 
-    public GymController( GymContext gymContext)
+    private readonly GymContextToo gymContext = new GymContextToo();
+    public GymController(GymContext gymContextOrg)
     {
-        this.gymContext = gymContext;
+        this.gymContextOrg = gymContextOrg;
+
     }
     private static readonly string[] Summaries =
     [
@@ -31,26 +38,25 @@ public class GymController : ControllerBase
         .ToArray();
     }*/
 //https://dev.to/esdanielgomez/rest-api-with-aspnet-and-mysql-5c6h
-    [HttpGet("Alma")]
-public async Task<ActionResult<List<UserItem>>> Get()
-{
-    //var List = await gymContext.GetCompanies();
 
-    /*if (List.Count < 0)
-    {
-        //return NotFound();
-        return NoContent();
-    }
-    else
-    {
-        return List;
-    }*/
-        return Enumerable.Range(1, 1).Select(index => new Models.UserItem
-        {
-            Id = 1,
-            username = "TEST",
-            email = "Testmail@MAIL.com"
-        })
-        .ToArray();
+    [HttpPut("RegisterUser")]
+public Boolean RegisterUser(String username, String password, String email)
+{
+    return gymContext.createUser(username,password,email);
+    
 }
+    [HttpPut("AuthenticateLogin")]
+public Boolean AuthenticateLogin( String password, String email)
+{
+
+    return gymContext.authenticateLogin(email, password);
+    
+}
+    [HttpGet("GetAllUsers")]
+public List<UserItem> GetAllUsers()
+{
+    return gymContext.getAll();
+    
+}
+
 }

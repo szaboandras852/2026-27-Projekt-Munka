@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TodoApi.Models;
+using MySQL;
+using Service;
 //using MySqlConnector;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,10 +14,12 @@ builder.Services.AddOpenApi();
 //builder.Services.AddDbContext<TodoContext>(opt =>
 //    opt.UseInMemoryDatabase("TodoList"));
 //String connSTring = Environment.GetEnvironmentVariable("DefaultConnection");
-String connSTring = "server=localhost;port=3306;user=root;password=root;database=fittrack;";
+//String connSTring = "server=localhost;port=3306;user=root;password=root;database=fittrack;";
+String connSTring = "server=127.0.0.1;uid=root;pwd=root;database=fittrack";
+
 builder.Services.AddDbContext<GymContext>(options => options.UseSqlServer(connSTring));
 var app = builder.Build();
-
+builder.Services.AddScoped<PasswordService>();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

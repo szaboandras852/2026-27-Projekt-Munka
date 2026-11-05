@@ -25,4 +25,11 @@ public class GymContext : DbContext
      return (from b in UserItems orderby b.username select b).ToList();
      
 }
+/*
+    public IQueryable<UserItem> GetAll()
+    {
+   //  return (from b in UserItems orderby b.username select b).ToList();
+     return GymContext.Set<UserItem>();
+    }
+    */
 }

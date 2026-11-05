@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Edzésnapló - FitTrack</title>
+    <link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="edzesnaplostyle.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo" onclick="window.location.href='index.html'">
+            <div class="logo-icon">F</div>FitTrack
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Kezdőlap</a></li>
+                <li><a href="edzesnaplo.html">Edzésnapló</a></li>
+                <li><a href="statisztikak.html">Statisztikák</a></li>
+                <li><a href="gyakorlatok.html">Gyakorlatok</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions"><button class="btn-primary" id="newWorkout">+ Új Edzés</button>
+            <div class="avatar" onclick="window.location.href='login.html'">PFP</div>
+        </div>
+    </header>
+    <main class="container">
+        <h1 class="page-title">Edzésnapló</h1>
+        <p class="page-subtitle">Az összes korábbi edzésed egy helyen.</p>
+        <div class="toolbar"><input id="q" class="input" placeholder="Keresés edzésre..."><select id="f" class="select">
+                <option value="">Minden edzés</option>
+                <option>Mell</option>
+                <option>Hát</option>
+                <option>Láb</option>
+                <option>Váll</option>
+            </select></div>
+        <div class="card">
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>DÁTUM</th>
+                            <th>EDZÉS</th>
+                            <th>IDŐTARTAM</th>
+                            <th>MEGMOZGATOTT SÚLY</th>
+                            <th>STÁTUSZ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows">
+                        <tr>
+                            <td>2026.09.07.</td>
+                            <td>Hát & Bicepsz</td>
+                            <td>0 perc</td>
+                            <td>0 kg</td>
+                            <td><span class="tag">Befejezve</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026.09.05.</td>
+                            <td>Láb Nap</td>
+                            <td>0 perc</td>
+                            <td>0 kg</td>
+                            <td><span class="tag">Befejezve</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026.09.03.</td>
+                            <td>Váll & Has</td>
+                            <td>0 perc</td>
+                            <td>0 kg</td>
+                            <td><span class="tag">Befejezve</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026.09.01.</td>
+                            <td>Mell & Tricepsz</td>
+                            <td>0 perc</td>
+                            <td>0 kg</td>
+                            <td><span class="tag">Befejezve</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <script>function fl() {document.querySelectorAll('#rows tr').forEach(r => r.style.display = (r.innerText.toLowerCase().includes(q.value.toLowerCase()) && (!f.value || r.innerText.includes(f.value))) ? '' : 'none')} q.oninput = fl; f.onchange = fl;</script>
+    </main>
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <h2>Új edzés indítása</h2>
+            <p class="muted">Válaszd ki az edzés típusát.</p><select class="select" style="width:100%;margin-top:12px">
+                <option>Mell & Tricepsz</option>
+                <option>Hát & Bicepsz</option>
+                <option>Láb</option>
+                <option>Váll & Has</option>
+            </select>
+            <div class="modal-actions"><button class="btn-secondary" id="close">Mégse</button><button
+                    class="btn-primary" onclick="location.href='index.html'">Edzés indítása</button></div>
+        </div>
+    </div>
+    <script>
+        const m = document.getElementById('modal'); document.getElementById('newWorkout')?.addEventListener('click', () => m.classList.add('show')); document.getElementById('close')?.addEventListener('click', () => m.classList.remove('show'));
+        document.querySelectorAll('.btn-check').forEach(b => b.addEventListener('click', () => b.classList.toggle('completed')));
+        document.querySelectorAll('.btn-add-set').forEach(b => b.addEventListener('click', () => {let t = b.previousElementSibling.querySelector('tbody'), n = t.rows.length + 1, r = t.insertRow(); r.innerHTML = '<td><b>' + n + '</b></td><td style="color:var(--text-muted)">—</td><td><input class="set-input" value="0"></td><td><input class="set-input" value="0"></td><td><button class="btn-check">✓</button></td>'; r.querySelector('.btn-check').onclick = () => r.querySelector('.btn-check').classList.toggle('completed')}));
+    </script>
+</body>
+
+</html>
