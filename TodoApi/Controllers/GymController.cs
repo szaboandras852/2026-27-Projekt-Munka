@@ -40,16 +40,24 @@ public class GymController : ControllerBase
 //https://dev.to/esdanielgomez/rest-api-with-aspnet-and-mysql-5c6h
 
     [HttpPut("RegisterUser")]
-public Boolean RegisterUser(String username, String password, String email)
+    [ProducesResponseType<String>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+public IActionResult  RegisterUser(String username, String password, String email)
 {
-    return gymContext.createUser(username,password,email);
+
+    string auth_token = gymContext.createUser(username,password,email);
+    if(auth_token == null) return Conflict(auth_token);
+    return Ok(auth_token);
     
 }
     [HttpPut("AuthenticateLogin")]
-public Boolean AuthenticateLogin( String password, String email)
+    [ProducesResponseType<String>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+public IActionResult AuthenticateLogin( String password, String email)
 {
-
-    return gymContext.authenticateLogin(email, password);
+    string auth_token = gymContext.authenticateLogin(email, password); 
+    if(auth_token == null) NotFound("Nem jó az email vagy jelszó");
+    return Ok(auth_token);
     
 }
     [HttpGet("GetAllUsers")]

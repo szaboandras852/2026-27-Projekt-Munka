@@ -19,7 +19,7 @@ String connSTring = "server=127.0.0.1;uid=root;pwd=root;database=fittrack";
 
 builder.Services.AddDbContext<GymContext>(options => options.UseSqlServer(connSTring));
 var app = builder.Build();
-builder.Services.AddScoped<PasswordService>();
+//builder.Services.AddScoped<PasswordService>();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

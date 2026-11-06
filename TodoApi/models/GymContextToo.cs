@@ -26,27 +26,51 @@ public class GymContextToo
     //cmd.CommandText = "SELECT id from residentes WHERE nome = @nome";
     //cmd.Parameters.AddWithValue("@nome",nomeres);
     //sql injection protection USEE!!!!!!
-    public Boolean authenticateLogin(String email, String password)
+    public Boolean isEmailInUser(string email)
+    {
+        runMySqlConnection();
+        MySqlCommand myCommand = conn.CreateCommand();
+       myCommand.CommandText = $"SELECT password_hash FROM `users` where email=@mail";
+       myCommand.Parameters.AddWithValue("@mail",email);
+       //myCommand.Parameters.AddWithValue("@pass",password.GetHashCode());
+       MySqlDataReader reader = myCommand.ExecuteReader();
+       if(reader.Read()){ 
+        conn.Close();
+        myCommand.Connection.Close();
+       isOpen = false;
+        return true;
+       }
+       conn.Close();
+       isOpen = false;
+        myCommand.Connection.Close();
+        return false;
+    }
+    public string authenticateLogin(String email, String password)
     {
         ///NOT TESTED
         runMySqlConnection();
         Service.PasswordService passwordService = new Service.PasswordService();
         
        MySqlCommand myCommand = conn.CreateCommand();
-       myCommand.CommandText = $"SELECT password FROM `users` where email=@mail";
+       myCommand.CommandText = $"SELECT password_hash FROM `users` where email=@mail";
        myCommand.Parameters.AddWithValue("@mail",email);
        //myCommand.Parameters.AddWithValue("@pass",password.GetHashCode());
        MySqlDataReader reader = myCommand.ExecuteReader();
+       string authentication_code = "AUTH CODE WORKS";
         if (reader.Read())
         {
-            return passwordService.VerifyPassword((string)reader[0], password);
+            if( passwordService.VerifyPassword((string)reader["password_hash"], password))
+                return authentication_code;
         }
         ;
-        return false;
+        return null;
     }
-    public Boolean createUser(String username, String password, String email)
+    public string createUser(String username, String password, String email)
     {
         Service.PasswordService passwordService = new Service.PasswordService();
+        
+        string auth_token = "AUTH TOKEN WORKS";
+        if(isEmailInUser(email)) return "Email már felhasználva";
         runMySqlConnection();
         MySqlCommand command = new MySqlCommand("sp_RegisterUser", conn);
         command.CommandType = System.Data.CommandType.StoredProcedure;
@@ -56,7 +80,7 @@ public class GymContextToo
         //command.Connection.Open();
         var result = command.ExecuteNonQuery();
         command.Connection.Close();
-        return true;
+        return auth_token;
     }
     public List<UserItem> getAll()
     {
