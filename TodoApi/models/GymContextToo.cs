@@ -1,9 +1,13 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.CodeAnalysis.Elfie.Serialization;
 using MySql.Data.MySqlClient;
 using MySQL;
 using NuGet.Protocol;
 using TodoApi.Models;
+
 
 
 public class GymContextToo
@@ -26,6 +30,16 @@ public class GymContextToo
     //cmd.CommandText = "SELECT id from residentes WHERE nome = @nome";
     //cmd.Parameters.AddWithValue("@nome",nomeres);
     //sql injection protection USEE!!!!!!
+    public String makeNewCookie(string email)
+    {
+       MySqlCommand myCommand = conn.CreateCommand();
+       myCommand.CommandText = $"SELECT password_hash FROM `users` where email=@mail";
+       myCommand.Parameters.AddWithValue("@mail",email);
+       //myCommand.Parameters.AddWithValue("@pass",password.GetHashCode());
+       MySqlDataReader reader = myCommand.ExecuteReader();
+        
+        return "";
+    }
     public Boolean isEmailInUser(string email)
     {
         runMySqlConnection();
@@ -50,20 +64,49 @@ public class GymContextToo
         ///NOT TESTED
         runMySqlConnection();
         Service.PasswordService passwordService = new Service.PasswordService();
-        
+        Service.CookieService cookieService = new Service.CookieService(); 
        MySqlCommand myCommand = conn.CreateCommand();
-       myCommand.CommandText = $"SELECT password_hash FROM `users` where email=@mail";
+       myCommand.CommandText = $"SELECT password_hash, authentication_code FROM `users` where email=@mail";
        myCommand.Parameters.AddWithValue("@mail",email);
        //myCommand.Parameters.AddWithValue("@pass",password.GetHashCode());
        MySqlDataReader reader = myCommand.ExecuteReader();
-       string authentication_code = "AUTH CODE WORKS";
+        
+        bool isGood = false;
+        bool hasCode = false;
+
+        string authentication_code = "AUTH CODE WORKS";
+
+       
         if (reader.Read())
         {
+            //if(!reader.IsDBNull(reader.GetOrdinal("authentication_code")))
+            if((string) reader["authentication_code"] != "")
+            {
+                hasCode = true;
+                authentication_code = (string)reader["authentication_code"];
+            }
+            else
+            {
+                authentication_code = Service.CookieService.CreateCookieValue();
+            }
             if( passwordService.VerifyPassword((string)reader["password_hash"], password))
-                return authentication_code;
+                isGood = true;
         }
         ;
-        return null;
+        reader.Close();
+        if(!hasCode){        
+
+            myCommand = conn.CreateCommand();
+            myCommand.CommandText = $"UPDATE `users` SET authentication_code = @auth_code where email=@mail";
+            myCommand.Parameters.AddWithValue("@mail",email);
+            myCommand.Parameters.AddWithValue("@auth_code",authentication_code);
+            myCommand.ExecuteNonQuery();
+       }   
+
+        if(isGood)
+            return authentication_code;
+        else
+            return null;
     }
     public string createUser(String username, String password, String email)
     {

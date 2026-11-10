@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using TodoApi.Models;
 using MySQL;
 using Service;
+using Microsoft.AspNetCore.Authentication.Cookies;
 //using MySqlConnector;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +17,13 @@ builder.Services.AddOpenApi();
 //String connSTring = Environment.GetEnvironmentVariable("DefaultConnection");
 //String connSTring = "server=localhost;port=3306;user=root;password=root;database=fittrack;";
 String connSTring = "server=127.0.0.1;uid=root;pwd=root;database=fittrack";
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+.AddCookie(options =>
+    {
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(20);
+        options.SlidingExpiration = true;
+        options.AccessDeniedPath = "/Forbidden/";
+    });
 
 builder.Services.AddDbContext<GymContext>(options => options.UseSqlServer(connSTring));
 var app = builder.Build();
@@ -29,6 +37,16 @@ if (app.Environment.IsDevelopment())
         options.DocumentPath = "/openapi/v1.json";
     });
 }
+//new ones here without extra line break
+app.UseAuthentication();
+app.MapDefaultControllerRoute();
+var cookiePolicyOptions = new CookiePolicyOptions
+{
+    MinimumSameSitePolicy = SameSiteMode.Strict,
+};
+
+app.UseCookiePolicy(cookiePolicyOptions);
+//end of added stuff
 
 app.UseHttpsRedirection();
 
