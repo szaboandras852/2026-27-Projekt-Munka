@@ -8,6 +8,7 @@ using Service;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Security.Claims;
+using MySqlX.XDevAPI;
 
 namespace TodoApi.Controllers;
 
@@ -51,6 +52,19 @@ public IActionResult  RegisterUser(String username, String password, String emai
     string auth_token = gymContext.createUser(username,password,email);
     if(auth_token == null) return Conflict(auth_token);
     return Ok(auth_token);
+    
+}
+[HttpPut("Createworkout")]
+[ProducesResponseType<String>(StatusCodes.Status200OK)]
+[ProducesResponseType(StatusCodes.Status409Conflict)]
+public IActionResult  CreateWorkout()
+{
+    Task<String> bodytext = new StreamReader(HttpContext.Request.Body).ReadToEndAsync();
+    return Ok((bodytext.Result));
+
+    //string auth_token = gymContext.createUser();
+    //if(auth_token == null) return Conflict(auth_token);
+    //return Ok(auth_token);
     
 }
     [HttpPut("AuthenticateLogin")]
@@ -98,7 +112,7 @@ public  IActionResult AuthenticateLogin( String password, String email)
             new ClaimsPrincipal(claimsIdentity), 
             authProperties);
 */
-
+    
     HttpContext.Response.Cookies.Append("session", auth_token, new CookieOptions
     {
         HttpOnly = true,
