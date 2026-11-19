@@ -7,6 +7,7 @@ using MySql.Data.MySqlClient;
 using MySQL;
 using NuGet.Protocol;
 using TodoApi.Models;
+using System.Data;
 
 
 
@@ -30,11 +31,48 @@ public class GymContextToo
     //cmd.CommandText = "SELECT id from residentes WHERE nome = @nome";
     //cmd.Parameters.AddWithValue("@nome",nomeres);
     //sql injection protection USEE!!!!!!
-
-    public Boolean checkCookie(string[] cookies)
+    public UserItem getUserByCookie(string cookie)
     {
-        //Request.Headers.Cookie.ToArray(); 
-
+        runMySqlConnection();
+        MySqlCommand command = new MySqlCommand("sp_GetUserByAuthCode", conn);
+        command.CommandType = System.Data.CommandType.StoredProcedure;
+        command.Parameters.AddWithValue("p_auth_code", cookie);
+        var reader = command.ExecuteReader();
+        UserItem result = new UserItem();
+        if(!reader.Read()){ reader.Close();return result; }
+        result.Id = (int) reader["Id"];
+        result.email = (string) reader["email"];
+        result.username = (string) reader["username"];
+        result.created_at = (DateTime) reader["created_at"];
+        reader.Close();
+        return result;
+    }
+    public Boolean isValidCookie(string cookie)
+    {
+        if(getUserByCookie(cookie).Id != 0) return true;
+        else return false;
+    }
+    public Boolean CreateWorkout(WorkOuts workout, string cookie)
+    {
+        
+        runMySqlConnection();
+        UserItem user = getUserByCookie(cookie);
+        if(user == new UserItem()) return false;
+        MySqlCommand command = new MySqlCommand("sp_CreateWorkout", conn);
+        command.CommandType = System.Data.CommandType.StoredProcedure;
+        command.Parameters.AddWithValue("p_user_id", user.Id);
+        command.Parameters.AddWithValue("p_title", workout.title);
+        command.Parameters.AddWithValue("p_workout_date", workout.workout_date);
+        command.Parameters.AddWithValue("p_duration_minutes", workout.duration_minutes);
+        command.Parameters.AddWithValue("p_notes", workout.notes);
+        //command.Parameters.("p_workout_id", workout.Id);
+        //command.Parameters.Add("p_workout_id", MySqlDbType.Int32, 100).Direction =  ParameterDirection.Output;
+        
+        if(command.ExecuteNonQuery()>0) return true ;
+        else return false;
+    }
+    public string getAuthTokenFromCookies(string[] cookies)
+    {
         string Cookie = "";
         for (int i = 0; i < cookies.Length; i++)
         {
@@ -43,14 +81,23 @@ public class GymContextToo
                 Cookie = a.Split("=")[1];
 
         }
+        return Cookie;
+    }
+    public Boolean checkCookie(string Cookie)
+    {
+        //Request.Headers.Cookie.ToArray(); 
 
+        //string Cookie = getAuthTokenFromCookies(cookies);
         MySqlCommand myCommand = conn.CreateCommand();
         myCommand.CommandText = $"SELECT authentication_code FROM `users` where authentication_code=@mail";
         myCommand.Parameters.AddWithValue("@mail", Cookie);
         //myCommand.Parameters.AddWithValue("@pass",password.GetHashCode());
         MySqlDataReader reader = myCommand.ExecuteReader();
-        if (reader.Read())
+        if (reader.Read()){
+            conn.Close();
             return true;
+            }
+        conn.Close();
         return false;
     }
     public Boolean isEmailInUser(string email)

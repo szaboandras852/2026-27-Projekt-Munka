@@ -9,6 +9,9 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Security.Claims;
 using MySqlX.XDevAPI;
+using System.Text.Json;
+using Microsoft.AspNetCore.Http.HttpResults;
+
 
 namespace TodoApi.Controllers;
 
@@ -56,15 +59,21 @@ public IActionResult  RegisterUser(String username, String password, String emai
 }
 [HttpPut("Createworkout")]
 [ProducesResponseType<String>(StatusCodes.Status200OK)]
-[ProducesResponseType(StatusCodes.Status409Conflict)]
+[ProducesResponseType(StatusCodes.Status206PartialContent)]
+[ProducesResponseType(StatusCodes.Status401Unauthorized)]
+[ProducesResponseType(StatusCodes.Status400BadRequest)]
 public IActionResult  CreateWorkout()
 {
+    if(!gymContext.isValidCookie(HttpContext.Request.Cookies["session"])) return Unauthorized();
+    Console.WriteLine(gymContext.isValidCookie(HttpContext.Request.Cookies["session"]));
     Task<String> bodytext = new StreamReader(HttpContext.Request.Body).ReadToEndAsync();
-    return Ok((bodytext.Result));
+    WorkOuts workout = JsonSerializer.Deserialize<WorkOuts>(bodytext.Result);
+    if(workout == null)
+        return NoContent();
 
-    //string auth_token = gymContext.createUser();
-    //if(auth_token == null) return Conflict(auth_token);
-    //return Ok(auth_token);
+    bool result = gymContext.CreateWorkout(workout, HttpContext.Request.Cookies["session"]);
+    if(result) return Ok((result));
+    return BadRequest();
     
 }
     [HttpPut("AuthenticateLogin")]
