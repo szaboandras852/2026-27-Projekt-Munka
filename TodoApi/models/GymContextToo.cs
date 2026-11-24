@@ -71,6 +71,48 @@ public class GymContextToo
         if(command.ExecuteNonQuery()>0) return true ;
         else return false;
     }
+    public Boolean CreateExcercise(Excercises excercise, string cookie)
+    {
+        
+        runMySqlConnection();
+        UserItem user = getUserByCookie(cookie);
+        if(user == new UserItem()) return false;
+        //Console.WriteLine(new Excercises());
+        MySqlCommand command = new MySqlCommand("sp_CreateExercise", conn);
+        command.CommandType = System.Data.CommandType.StoredProcedure;
+        command.Parameters.AddWithValue("p_category_id", excercise.category_id);
+        command.Parameters.AddWithValue("p_created_by_user_id", user.Id);
+        command.Parameters.AddWithValue("p_name", excercise.name);
+        command.Parameters.AddWithValue("p_description", excercise.description);
+        command.Parameters.AddWithValue("p_is_custom", excercise.is_custom);
+        //command.Parameters.("p_workout_id", workout.Id);
+        //command.Parameters.Add("p_workout_id", MySqlDbType.Int32, 100).Direction =  ParameterDirection.Output;
+        
+        if(command.ExecuteNonQuery()>0) return true ;
+        else return false;
+    }
+
+        public Boolean CreateUserStat(UserStats userStats, string cookie)
+    {
+        
+        runMySqlConnection();
+        UserItem user = getUserByCookie(cookie);
+        if(user == new UserItem()) return false;
+        //Console.WriteLine(new Excercises());
+        MySqlCommand command = new MySqlCommand("sp_CreateUserStat", conn);
+        command.CommandType = System.Data.CommandType.StoredProcedure;
+        command.Parameters.AddWithValue("user_id", user.Id);
+        command.Parameters.AddWithValue("p_recorded_at", DateTime.Now);
+        command.Parameters.AddWithValue("p_weight_kg", userStats.weight_kg);
+        command.Parameters.AddWithValue("p_body_fat_percentage", userStats.body_fat_percentage);
+
+        //command.Parameters.("p_workout_id", workout.Id);
+        //command.Parameters.Add("p_workout_id", MySqlDbType.Int32, 100).Direction =  ParameterDirection.Output;
+        
+        if(command.ExecuteNonQuery()>0) return true ;
+        else return false;
+    }
+
     public string getAuthTokenFromCookies(string[] cookies)
     {
         string Cookie = "";
@@ -123,8 +165,8 @@ public class GymContextToo
     public string authenticateLogin(String email, String password)
     {
 
-        runMySqlConnection();
         getUserByEmail(email);
+        runMySqlConnection();
         Service.PasswordService passwordService = new Service.PasswordService();
         Service.CookieService cookieService = new Service.CookieService();
         MySqlCommand myCommand = conn.CreateCommand();
@@ -183,7 +225,7 @@ public class GymContextToo
         var reader = command.ExecuteReader();
         reader.Read();
         //Console.WriteLine("Result: " + reader[0] + " " + reader[1] + " " + reader[2] + " " + reader[3] + " " + reader[4] + " " + reader[5] + " " + reader[6] + " " + reader[7]);
-        for(int i = 0;i<reader.FieldCount;i++) Console.WriteLine(reader[i]);
+        //for(int i = 0;i<reader.FieldCount;i++) Console.WriteLine(reader[i]);
         UserItem newUser = new UserItem();
         newUser.Id = (int)reader["id"];
         newUser.username = (string)reader["username"];

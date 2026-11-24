@@ -53,11 +53,20 @@ public IActionResult  RegisterUser(String username, String password, String emai
 {
 
     string auth_token = gymContext.createUser(username,password,email);
-    if(auth_token == null) return Conflict(auth_token);
+    if(auth_token == null) return Conflict("Sikertelen regisztrálás");
+    auth_token = gymContext.authenticateLogin(email,password);
+    HttpContext.Response.Cookies.Append("session", auth_token, new CookieOptions
+    {
+        HttpOnly = true,
+        Secure = true, // Requires HTTPS
+        SameSite = SameSiteMode.Strict,
+        Expires = DateTimeOffset.UtcNow.AddHours(1),
+        Path = "/"
+    });
     return Ok(auth_token);
     
 }
-[HttpPut("Createworkout")]
+[HttpPost("Createworkout")]
 [ProducesResponseType<String>(StatusCodes.Status200OK)]
 [ProducesResponseType(StatusCodes.Status206PartialContent)]
 [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -70,12 +79,30 @@ public IActionResult  CreateWorkout()
     WorkOuts workout = JsonSerializer.Deserialize<WorkOuts>(bodytext.Result);
     if(workout == null)
         return NoContent();
-
     bool result = gymContext.CreateWorkout(workout, HttpContext.Request.Cookies["session"]);
     if(result) return Ok((result));
     return BadRequest();
     
 }
+
+[HttpPost("Createexcercise")]
+[ProducesResponseType<String>(StatusCodes.Status200OK)]
+[ProducesResponseType(StatusCodes.Status206PartialContent)]
+[ProducesResponseType(StatusCodes.Status401Unauthorized)]
+[ProducesResponseType(StatusCodes.Status400BadRequest)]
+public IActionResult  CreateExcercise()
+{
+    if(!gymContext.isValidCookie(HttpContext.Request.Cookies["session"])) return Unauthorized();
+    Console.WriteLine(gymContext.isValidCookie(HttpContext.Request.Cookies["session"]));
+    Task<String> bodytext = new StreamReader(HttpContext.Request.Body).ReadToEndAsync();
+    Excercises excercise = JsonSerializer.Deserialize<Excercises>(bodytext.Result);
+    if(excercise == null)
+        return NoContent();
+    bool result = gymContext.CreateExcercise(excercise, HttpContext.Request.Cookies["session"]);
+    if(result) return Ok((result));
+    return BadRequest();
+}
+
     [HttpPut("AuthenticateLogin")]
     [ProducesResponseType<String>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
