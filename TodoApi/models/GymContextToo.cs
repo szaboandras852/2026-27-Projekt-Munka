@@ -16,17 +16,30 @@ public class GymContextToo
 
     MySql.Data.MySqlClient.MySqlConnection conn = new MySql.Data.MySqlClient.MySqlConnection();
     private bool isOpen = false;
+    string otherConnectionString = "";
     private void runMySqlConnection()
     {
-        if (isOpen) return;
+        if(conn.State == ConnectionState.Open) conn.Close();
+        //if (isOpen) return;
         string myConnectionString;
         myConnectionString = "server=127.0.0.1;uid=root;pwd=root;database=fittrack";
-        conn.ConnectionString = myConnectionString;
+        if(conn.State == ConnectionState.Closed) {
+            //Console.WriteLine(conn.ConnectionString);
+            conn.ConnectionString = myConnectionString;
+            conn.Open();
+            otherConnectionString = conn.ConnectionString;
+
+        }
+        //isOpen = true;
+    }
+    public void startSQLConnection()
+    {
+        conn.ConnectionString = "server=127.0.0.1;uid=root;pwd=root;database=fittrack";
         conn.Open();
-        isOpen = true;
     }
     public GymContextToo()
     {
+
     }
     //cmd.CommandText = "SELECT id from residentes WHERE nome = @nome";
     //cmd.Parameters.AddWithValue("@nome",nomeres);
@@ -136,10 +149,12 @@ public class GymContextToo
         //myCommand.Parameters.AddWithValue("@pass",password.GetHashCode());
         MySqlDataReader reader = myCommand.ExecuteReader();
         if (reader.Read()){
-            conn.Close();
+            //conn.Close();
+            reader.Close();
             return true;
             }
-        conn.Close();
+        reader.Close();
+        //conn.Close();
         return false;
     }
     public Boolean isEmailInUser(string email)
@@ -152,66 +167,69 @@ public class GymContextToo
         MySqlDataReader reader = myCommand.ExecuteReader();
         if (reader.Read())
         {
-            conn.Close();
+            reader.Close();
             myCommand.Connection.Close();
             isOpen = false;
             return true;
         }
-        conn.Close();
+        reader.Close();
         isOpen = false;
         myCommand.Connection.Close();
+        return false;
+    }
+
+    public bool updateUser(UserItem user)
+    {
+        runMySqlConnection();
+        MySqlCommand command = new MySqlCommand("sp_UpdateUser", conn);
+        command.CommandType = System.Data.CommandType.StoredProcedure;
+        command.Parameters.AddWithValue("p_user_id", user.Id);
+        command.Parameters.AddWithValue("p_email", user.email);
+        command.Parameters.AddWithValue("p_password_hash", user.password_hash);
+        command.Parameters.AddWithValue("p_authentication_code", user.authentication_code);
+        command.Parameters.AddWithValue("p_username", user.username);
+        if(0<command.ExecuteNonQuery()) return true;
         return false;
     }
     public string authenticateLogin(String email, String password)
     {
 
-        getUserByEmail(email);
-        runMySqlConnection();
+        UserItem user = getUserByEmail(email);
+        
         Service.PasswordService passwordService = new Service.PasswordService();
         Service.CookieService cookieService = new Service.CookieService();
-        MySqlCommand myCommand = conn.CreateCommand();
-        myCommand.CommandText = $"SELECT password_hash, authentication_code FROM `users` where email=@mail";
-        myCommand.Parameters.AddWithValue("@mail", email);
-        //myCommand.Parameters.AddWithValue("@pass",password.GetHashCode());
-        MySqlDataReader reader = myCommand.ExecuteReader();
 
         bool isGood = false;
         bool hasCode = false;
 
         string authentication_code = "AUTH CODE WORKS";
+        if (!passwordService.VerifyPassword(user.password_hash, password))
+            return null;
 
-
-        if (reader.Read())
+        if (user.Id != -1)
         {
             //if(!reader.IsDBNull(reader.GetOrdinal("authentication_code")))
-            if ((string)reader["authentication_code"] != "")
+            if (user.authentication_code != "")
             {
                 hasCode = true;
-                authentication_code = (string)reader["authentication_code"];
+                authentication_code = user.authentication_code;
             }
             else
             {
                 authentication_code = Service.CookieService.CreateCookieValue();
             }
-            if (passwordService.VerifyPassword((string)reader["password_hash"], password))
-                isGood = true;
-        }
-        ;
-        reader.Close();
-        if (!hasCode)
-        {
 
-            myCommand = conn.CreateCommand();
-            myCommand.CommandText = $"UPDATE `users` SET authentication_code = @auth_code where email=@mail";
-            myCommand.Parameters.AddWithValue("@mail", email);
-            myCommand.Parameters.AddWithValue("@auth_code", authentication_code);
-            myCommand.ExecuteNonQuery();
-        }
 
-        if (isGood)
-            return authentication_code;
-        else
-            return null;
+            
+            if (!hasCode)
+            {
+
+                user.authentication_code = authentication_code;
+                updateUser(user);
+            }
+        }
+        
+        return authentication_code;
     }
 
     public UserItem getUserByEmail(string email)
@@ -221,24 +239,23 @@ public class GymContextToo
         MySqlCommand command = new MySqlCommand("sp_GetUserByEmail", conn);
         command.CommandType = System.Data.CommandType.StoredProcedure;
         command.Parameters.AddWithValue("p_email", email);
-        //command.Connection.Open();
         var reader = command.ExecuteReader();
-        reader.Read();
+  
         //Console.WriteLine("Result: " + reader[0] + " " + reader[1] + " " + reader[2] + " " + reader[3] + " " + reader[4] + " " + reader[5] + " " + reader[6] + " " + reader[7]);
         //for(int i = 0;i<reader.FieldCount;i++) Console.WriteLine(reader[i]);
         UserItem newUser = new UserItem();
-        newUser.Id = (int)reader["id"];
-        newUser.username = (string)reader["username"];
-        newUser.email = (string)reader["email"];
-        newUser.password_hash = (string)reader["password_hash"];
-        newUser.created_at = (DateTime)reader["created_at"];
-        /*if (!reader.IsDBNull(reader.GetOrdinal("deleted_at")))
-            newUser.updated_at = reader.GetDateTime(reader.GetOrdinal("update_at"));
-        
-        if (!reader.IsDBNull(reader.GetOrdinal("deleted_at")))
-            newUser.deleted_at = reader.GetDateTime(reader.GetOrdinal("deleted_at"));
-        newUser.is_deleted = (Boolean)reader["is_deleted"];
-        */
+        newUser.Id = -1;
+        if(reader.Read()){
+            newUser.Id = (int)reader["id"];
+            newUser.authentication_code = "";
+            //reader.GetValues
+            if (!reader.IsDBNull("authentication_code"))
+                newUser.authentication_code = reader.GetString("authentication_code");//(string)reader["authentication_code"];    
+            newUser.username = (string)reader["username"];
+            newUser.email = (string)reader["email"];
+            newUser.password_hash = (string)reader["password_hash"];
+            newUser.created_at = (DateTime)reader["created_at"];
+        }
         reader.Close();
         return newUser;
     }

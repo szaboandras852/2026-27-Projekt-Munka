@@ -11,6 +11,7 @@ using System.Security.Claims;
 using MySqlX.XDevAPI;
 using System.Text.Json;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.IdentityModel.Tokens;
 
 
 namespace TodoApi.Controllers;
@@ -51,10 +52,12 @@ public class GymController : ControllerBase
     [ProducesResponseType(StatusCodes.Status409Conflict)]
 public IActionResult  RegisterUser(String username, String password, String email)
 {
-
+    gymContext.startSQLConnection();
+    if(gymContext.getUserByEmail(email).Id != -1) return Conflict("Felhasználó már létezik");
     string auth_token = gymContext.createUser(username,password,email);
-    if(auth_token == null) return Conflict("Sikertelen regisztrálás");
+    if(auth_token == null) return Conflict("Ez a felhasználó már létezik");
     auth_token = gymContext.authenticateLogin(email,password);
+    if(auth_token == null) return Conflict("Jelszó kód hiba");
     HttpContext.Response.Cookies.Append("session", auth_token, new CookieOptions
     {
         HttpOnly = true,
@@ -109,46 +112,9 @@ public IActionResult  CreateExcercise()
 public  IActionResult AuthenticateLogin( String password, String email)
 {
     String auth_token = gymContext.authenticateLogin(email, password); 
-    if(auth_token == null) NotFound("Nem jó az email vagy jelszó");
-/*
-       var claims = new List<Claim>
-        {
-            new Claim(ClaimTypes.Email,email),
-        };
+    if(auth_token.IsNullOrEmpty()) return NotFound("Nem jó az email vagy jelszó");
 
-        var claimsIdentity = new ClaimsIdentity(
-            claims, CookieAuthenticationDefaults.AuthenticationScheme);
 
-        var authProperties = new AuthenticationProperties
-        {
-            //AllowRefresh = <bool>,
-            // Refreshing the authentication session should be allowed.
-
-            //ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(10),
-            // The time at which the authentication ticket expires. A 
-            // value set here overrides the ExpireTimeSpan option of 
-            // CookieAuthenticationOptions set with AddCookie.
-
-            //IsPersistent = true,
-            // Whether the authentication session is persisted across 
-            // multiple requests. When used with cookies, controls
-            // whether the cookie's lifetime is absolute (matching the
-            // lifetime of the authentication ticket) or session-based.
-
-            //IssuedUtc = <DateTimeOffset>,
-            // The time at which the authentication ticket was issued.
-
-            //RedirectUri = <string>
-            // The full path or absolute URI to be used as an http 
-            // redirect response value.
-        };
-
-        HttpContext.SignInAsync(
-            CookieAuthenticationDefaults.AuthenticationScheme, 
-            new ClaimsPrincipal(claimsIdentity), 
-            authProperties);
-*/
-    
     HttpContext.Response.Cookies.Append("session", auth_token, new CookieOptions
     {
         HttpOnly = true,

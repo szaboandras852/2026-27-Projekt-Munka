@@ -5,6 +5,7 @@ namespace TodoApi.Models;
 public class UserItem
 {
     public long Id { get; set; }
+    public string? authentication_code { get; set; }
     public string? username { get; set; }
     public string? email { get; set; }
     public string?  password_hash { get; set; }
