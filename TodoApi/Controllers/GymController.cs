@@ -12,6 +12,8 @@ using MySqlX.XDevAPI;
 using System.Text.Json;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.IdentityModel.Tokens;
+using Newtonsoft.Json.Linq;
+using NuGet.Protocol;
 
 
 namespace TodoApi.Controllers;
@@ -66,6 +68,11 @@ public IActionResult  RegisterUser(String username, String password, String emai
         Expires = DateTimeOffset.UtcNow.AddHours(1),
         Path = "/"
     });
+    UserStats userStats = new UserStats();
+    userStats.Id = gymContext.getUserByEmail(email).Id;
+    userStats.weight_kg = 0;
+    userStats.body_fat_percentage = 0;
+    gymContext.CreateUserStat(userStats, auth_token );
     return Ok(auth_token);
     
 }
@@ -76,13 +83,49 @@ public IActionResult  RegisterUser(String username, String password, String emai
 [ProducesResponseType(StatusCodes.Status400BadRequest)]
 public IActionResult  CreateWorkout()
 {
+ 
+
+
     if(!gymContext.isValidCookie(HttpContext.Request.Cookies["session"])) return Unauthorized();
     Console.WriteLine(gymContext.isValidCookie(HttpContext.Request.Cookies["session"]));
     Task<String> bodytext = new StreamReader(HttpContext.Request.Body).ReadToEndAsync();
-    WorkOuts workout = JsonSerializer.Deserialize<WorkOuts>(bodytext.Result);
+
+
+    JObject joResponse = JObject.Parse(bodytext.Result);
+
+    JObject workoutJsonObject = (JObject)joResponse["workout"];
+    //JArray array= (JArray)ojObject ["chats"];
+    //int id = Convert.ToInt32(array[0].toString()); 
+    //Console.WriteLine(workoutJsonObject.ToJson());
+    WorkOuts workout = JsonSerializer.Deserialize<WorkOuts>(workoutJsonObject.ToJson());
     if(workout == null)
         return NoContent();
-    bool result = gymContext.CreateWorkout(workout, HttpContext.Request.Cookies["session"]);
+
+    bool workoutGood = gymContext.CreateWorkout(workout, HttpContext.Request.Cookies["session"]);
+
+    WorkOuts[] userWorkouits = gymContext.getUserWorkouts(gymContext.getUserByCookie(HttpContext.Request.Cookies["session"]).Id); 
+    Console.WriteLine(userWorkouits.Length);
+    int workoutId = userWorkouits[userWorkouits.Length-1].Id;
+    foreach (var item in workout.WorkoutExercises)
+    {
+        item.workout_id = workoutId;
+        gymContext.CreateWorkoutExcercise(item);
+    }
+    //JObject ojObject = (JObject)joResponse["exercise_sets"];
+    /*JArray array= (JArray)joResponse ["exercise_sets"];
+    ExcerciseSet[] excerciseSets = new ExcerciseSet[array.Count];
+    foreach (var item in array)
+    {
+        ExcerciseSet newExerciseSet = JsonSerializer.Deserialize<ExcerciseSet>(item.ToJson()); 
+    }*/
+    //JsonSerializer.Deserialize<WorkOuts>(workoutJsonObject.ToJson());
+    
+
+   // bool workoutGood = gymContext.CreateWorkout(workout, HttpContext.Request.Cookies["session"]);
+
+    bool result = true;
+
+
     if(result) return Ok((result));
     return BadRequest();
     
@@ -96,13 +139,29 @@ public IActionResult  CreateWorkout()
 public IActionResult  CreateExcercise()
 {
     if(!gymContext.isValidCookie(HttpContext.Request.Cookies["session"])) return Unauthorized();
-    Console.WriteLine(gymContext.isValidCookie(HttpContext.Request.Cookies["session"]));
     Task<String> bodytext = new StreamReader(HttpContext.Request.Body).ReadToEndAsync();
     Excercises excercise = JsonSerializer.Deserialize<Excercises>(bodytext.Result);
     if(excercise == null)
         return NoContent();
     bool result = gymContext.CreateExcercise(excercise, HttpContext.Request.Cookies["session"]);
     if(result) return Ok((result));
+    return BadRequest();
+}
+
+[HttpPost("CreateexcerciseSet")]
+[ProducesResponseType<String>(StatusCodes.Status200OK)]
+[ProducesResponseType(StatusCodes.Status206PartialContent)]
+[ProducesResponseType(StatusCodes.Status401Unauthorized)]
+[ProducesResponseType(StatusCodes.Status400BadRequest)]
+public IActionResult  CreateExcerciseSet()
+{
+    if(!gymContext.isValidCookie(HttpContext.Request.Cookies["session"])) return Unauthorized();
+    Task<String> bodytext = new StreamReader(HttpContext.Request.Body).ReadToEndAsync();
+    ExcerciseSet excerciseSet = JsonSerializer.Deserialize<ExcerciseSet>(bodytext.Result);
+    if(excerciseSet == null)
+        return NoContent();
+    //bool result = gymContext.CreateExcerciseSet(excerciseSet, HttpContext.Request.Cookies["session"]);
+    //if(result) return Ok((result));
     return BadRequest();
 }
 

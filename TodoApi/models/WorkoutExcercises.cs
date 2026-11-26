@@ -12,5 +12,6 @@ public class WorkoutExcercises
     public DateTime updated_at { get; set; }
     public DateTime deleted_at { get; set; }
     public bool is_deleted { get; set; }
+    public ExcerciseSet[] exercise_sets { get; set; }
 
 }

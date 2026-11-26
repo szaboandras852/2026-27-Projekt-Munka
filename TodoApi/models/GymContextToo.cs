@@ -105,7 +105,46 @@ public class GymContextToo
         else return false;
     }
 
-        public Boolean CreateUserStat(UserStats userStats, string cookie)
+    public Boolean CreateExcerciseSet(ExcerciseSet excercise, string cookie)
+    {
+        
+        runMySqlConnection();
+        UserItem user = getUserByCookie(cookie);
+        if(user == new UserItem()) return false;
+        //Console.WriteLine(new Excercises());
+        MySqlCommand command = new MySqlCommand("sp_CreateExerciseSet", conn);
+        command.CommandType = System.Data.CommandType.StoredProcedure;
+        command.Parameters.AddWithValue("p_workout_exercise_id", excercise.workout_exercise_id);
+        command.Parameters.AddWithValue("p_set_number", excercise.set_number);
+        command.Parameters.AddWithValue("p_weight_kg", excercise.weight_kg);
+        command.Parameters.AddWithValue("p_reps", excercise.reps);
+        command.Parameters.AddWithValue("p_rest_time_seconds", excercise.rest_time_seconds);
+        command.Parameters.AddWithValue("p_completed", true);
+        //command.Parameters.("p_workout_id", workout.Id);
+        //command.Parameters.Add("p_workout_id", MySqlDbType.Int32, 100).Direction =  ParameterDirection.Output;
+        
+        if(command.ExecuteNonQuery()>0) return true ;
+        else return false;
+    }
+
+    public Boolean CreateWorkoutExcercise(WorkoutExcercises excercise)
+    {
+        
+        runMySqlConnection();
+        MySqlCommand command = new MySqlCommand("sp_CreateWorkoutExercise", conn);
+        command.CommandType = System.Data.CommandType.StoredProcedure;
+        command.Parameters.AddWithValue("p_workout_id", excercise.workout_id);
+        command.Parameters.AddWithValue("p_exercise_id", excercise.excercise_id);
+        command.Parameters.AddWithValue("p_order_index", excercise.order_index);
+        //command.Parameters.("p_workout_id", workout.Id);
+        //command.Parameters.Add("p_workout_id", MySqlDbType.Int32, 100).Direction =  ParameterDirection.Output;
+        
+        if(command.ExecuteNonQuery()>0) return true ;
+        else return false;
+    }
+
+
+public Boolean CreateUserStat(UserStats userStats, string cookie)
     {
         
         runMySqlConnection();
@@ -114,17 +153,19 @@ public class GymContextToo
         //Console.WriteLine(new Excercises());
         MySqlCommand command = new MySqlCommand("sp_CreateUserStat", conn);
         command.CommandType = System.Data.CommandType.StoredProcedure;
-        command.Parameters.AddWithValue("user_id", user.Id);
+        command.Parameters.AddWithValue("p_user_id", user.Id);
         command.Parameters.AddWithValue("p_recorded_at", DateTime.Now);
         command.Parameters.AddWithValue("p_weight_kg", userStats.weight_kg);
         command.Parameters.AddWithValue("p_body_fat_percentage", userStats.body_fat_percentage);
 
         //command.Parameters.("p_workout_id", workout.Id);
-        //command.Parameters.Add("p_workout_id", MySqlDbType.Int32, 100).Direction =  ParameterDirection.Output;
         
         if(command.ExecuteNonQuery()>0) return true ;
         else return false;
     }
+
+
+
 
     public string getAuthTokenFromCookies(string[] cookies)
     {
@@ -275,6 +316,40 @@ public class GymContextToo
         var result = command.ExecuteNonQuery();
         command.Connection.Close();
         return auth_token;
+    }
+
+
+public WorkOuts[] getUserWorkouts(int userId)
+    {
+        runMySqlConnection();
+        MySqlCommand command = new MySqlCommand("sp_GetUserWorkouts", conn);
+        command.CommandType = System.Data.CommandType.StoredProcedure;
+        command.Parameters.AddWithValue("p_user_id", userId);
+        //command.Connection.Open();
+        WorkOuts[] end = new WorkOuts[0]; 
+        int i=0;
+        var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            WorkOuts newWorkout = new WorkOuts();
+            newWorkout.Id = (int)reader["id"];
+            newWorkout.title = (string)reader["title"];
+            newWorkout.workout_date = (DateTime)reader["workout_date"];
+            newWorkout.duration_minutes = (int)reader["duration_minutes"];
+            newWorkout.notes = (string)reader["notes"];
+            newWorkout.created_at = (DateTime)reader["created_at"];
+            //end.Append(newWorkout);
+            //end.Concat([newWorkout]);
+            i++;
+            Array.Resize(ref end, i);
+            end[i-1] = newWorkout;
+
+        }
+
+        
+        command.Connection.Close();
+        
+        return end;
     }
     public List<UserItem> getAll()
     {
