@@ -14,9 +14,11 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json.Linq;
 using NuGet.Protocol;
+using TodoApi.Service;
 
 
 namespace TodoApi.Controllers;
+
 
 [ApiController]
 [Route("/api/gym")]
@@ -54,9 +56,17 @@ public class GymController : ControllerBase
     [ProducesResponseType(StatusCodes.Status409Conflict)]
 public IActionResult  RegisterUser(String username, String password, String email)
 {
+
+    //if (gymContext.isEmailInUser(email)) return Conflict( "Email már felhasználva" );
+
+    UserItem user = new UserItem();
+    user.username = username;
+    user.email = email;
+    user.password_hash = new PasswordService().HashPassword(password);
+    if(!user.validate().IsNullOrEmpty()) return Conflict(user.validate());
     gymContext.startSQLConnection();
     if(gymContext.getUserByEmail(email).Id != -1) return Conflict("Felhasználó már létezik");
-    string auth_token = gymContext.createUser(username,password,email);
+    string auth_token = gymContext.createUser(user);
     if(auth_token == null) return Conflict("Ez a felhasználó már létezik");
     auth_token = gymContext.authenticateLogin(email,password);
     if(auth_token == null) return Conflict("Jelszó kód hiba");
@@ -87,7 +97,6 @@ public IActionResult  CreateWorkout()
 
 
     if(!gymContext.isValidCookie(HttpContext.Request.Cookies["session"])) return Unauthorized();
-    Console.WriteLine(gymContext.isValidCookie(HttpContext.Request.Cookies["session"]));
     Task<String> bodytext = new StreamReader(HttpContext.Request.Body).ReadToEndAsync();
 
 
@@ -96,20 +105,25 @@ public IActionResult  CreateWorkout()
     JObject workoutJsonObject = (JObject)joResponse["workout"];
     //JArray array= (JArray)ojObject ["chats"];
     //int id = Convert.ToInt32(array[0].toString()); 
-    //Console.WriteLine(workoutJsonObject.ToJson());
     WorkOuts workout = JsonSerializer.Deserialize<WorkOuts>(workoutJsonObject.ToJson());
     if(workout == null)
         return NoContent();
+    if(workout.validate()!="") BadRequest(workout.validate());
 
     bool workoutGood = gymContext.CreateWorkout(workout, HttpContext.Request.Cookies["session"]);
 
     WorkOuts[] userWorkouits = gymContext.getUserWorkouts(gymContext.getUserByCookie(HttpContext.Request.Cookies["session"]).Id); 
-    Console.WriteLine(userWorkouits.Length);
     int workoutId = userWorkouits[userWorkouits.Length-1].Id;
     foreach (var item in workout.WorkoutExercises)
     {
         item.workout_id = workoutId;
         gymContext.CreateWorkoutExcercise(item);
+        item.Id = gymContext.getWorkoutExercises(item.workout_id)[0].Id;
+        foreach (var exerciseset in item.exercise_sets)
+        {
+            exerciseset.workout_exercise_id = item.Id;
+            gymContext.CreateExcerciseSet(exerciseset, HttpContext.Request.Cookies["session"]);
+        }
     }
     //JObject ojObject = (JObject)joResponse["exercise_sets"];
     /*JArray array= (JArray)joResponse ["exercise_sets"];
@@ -186,7 +200,19 @@ public  IActionResult AuthenticateLogin( String password, String email)
     return Ok("Sikeres bejelentkezés");
        
 }
-    [HttpGet("GetAllUsers")]
+[HttpGet("GetUserWorkouts")]
+[ProducesResponseType(StatusCodes.Status401Unauthorized)]
+[ProducesResponseType(StatusCodes.Status400BadRequest)]
+[ProducesResponseType(StatusCodes.Status404NotFound)]
+[ProducesResponseType(StatusCodes.Status200OK)]
+public IActionResult GetUserWorkouts()
+{
+    UserItem user = gymContext.getUserByCookie(HttpContext.Request.Cookies["session"]);
+    if(user.Id==-1) return NotFound("Nincs ilyen felhasználó");
+    return Ok(gymContext.getUserWorkouts(user.Id));
+    
+}
+[HttpGet("GetAllUsers")]
 public List<UserItem> GetAllUsers()
 {
     return gymContext.getAll();

@@ -16,4 +16,11 @@ public class WorkOuts
     public bool is_deleted { get; set; }
     public WorkoutExcercises[] WorkoutExercises { get; set; }
 
+    public string validate()
+    {
+        if(this.WorkoutExercises.Count()>0) return "Nincsenek edzések";
+        return "";
+    }
+
 }
+
