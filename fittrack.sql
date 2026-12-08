@@ -464,16 +464,25 @@ BEGIN
 END $$
 
 
+DROP PROCEDURE IF EXISTS `sp_GetUserAndNonCustomExercises`$$
+CREATE PROCEDURE sp_GetUserAndNonCustomExercises(
+    IN p_user_id int(11)
+)
+BEGIN
+    SELECT id, category_id, created_by_user_id, name, description, is_custom 
+    FROM exercises
+    WHERE (created_by_user_id = p_user_id OR is_custom != 1) AND is_deleted = 0;
+END $$
 
 
 DROP PROCEDURE IF EXISTS `sp_GetExerciseSetByWorkoutExerciseId`$$
 CREATE PROCEDURE sp_GetExerciseSetByWorkoutExerciseId(
-    IN p_user_id int(11)
+    IN p_workout_exercise_id int(11)
 )
 BEGIN
     SELECT id, workout_exercise_id, set_number, weight_kg, reps, rest_time_seconds, completed
     FROM exercise_sets
-    WHERE id = p_set_id AND is_deleted = 0;
+    WHERE workout_exercise_id = p_workout_exercise_id AND is_deleted = 0;
 END $$
 
 
