@@ -169,57 +169,6 @@ public Boolean CreateUserStat(UserStats userStats, string cookie)
 
 
 
-    public string getAuthTokenFromCookies(string[] cookies)
-    {
-        string Cookie = "";
-        for (int i = 0; i < cookies.Length; i++)
-        {
-            string a = cookies[i];
-            if (a.Split("=")[0] == "session")
-                Cookie = a.Split("=")[1];
-
-        }
-        return Cookie;
-    }
-    public Boolean checkCookie(string Cookie)
-    {
-        //Request.Headers.Cookie.ToArray(); 
-
-        //string Cookie = getAuthTokenFromCookies(cookies);
-        MySqlCommand myCommand = conn.CreateCommand();
-        myCommand.CommandText = $"SELECT authentication_code FROM `users` where authentication_code=@mail";
-        myCommand.Parameters.AddWithValue("@mail", Cookie);
-        //myCommand.Parameters.AddWithValue("@pass",password.GetHashCode());
-        MySqlDataReader reader = myCommand.ExecuteReader();
-        if (reader.Read()){
-            //conn.Close();
-            reader.Close();
-            return true;
-            }
-        reader.Close();
-        //conn.Close();
-        return false;
-    }
-    public Boolean isEmailInUser(string email)
-    {
-        runMySqlConnection();
-        MySqlCommand myCommand = conn.CreateCommand();
-        myCommand.CommandText = $"SELECT password_hash FROM `users` where email=@mail";
-        myCommand.Parameters.AddWithValue("@mail", email);
-        //myCommand.Parameters.AddWithValue("@pass",password.GetHashCode());
-        MySqlDataReader reader = myCommand.ExecuteReader();
-        if (reader.Read())
-        {
-            reader.Close();
-            myCommand.Connection.Close();
-            isOpen = false;
-            return true;
-        }
-        reader.Close();
-        isOpen = false;
-        myCommand.Connection.Close();
-        return false;
-    }
 
     public bool updateUser(UserItem user)
     {
@@ -322,6 +271,26 @@ public Boolean CreateUserStat(UserStats userStats, string cookie)
     }
 
 
+    public bool createExercise(UserItem user, Excercises exercise)
+    {
+
+
+        runMySqlConnection();
+        MySqlCommand command = new MySqlCommand("sp_CreateExercise", conn);
+        command.CommandType = System.Data.CommandType.StoredProcedure;
+        command.Parameters.AddWithValue("p_category_id", exercise.category_id);
+        command.Parameters.AddWithValue("p_created_by_user_id", user.Id);
+        command.Parameters.AddWithValue("p_name", exercise.name);
+        command.Parameters.AddWithValue("p_description", exercise.description);
+        command.Parameters.AddWithValue("p_is_custom", true);
+        //command.Connection.Open();
+        var result = command.ExecuteNonQuery();
+        command.Connection.Close();
+        return true;
+    }
+
+
+
 public WorkOuts[] getUserWorkouts(int userId)
     {
         runMySqlConnection();
@@ -393,6 +362,40 @@ public WorkOuts[] getUserWorkouts(int userId)
         {
             item.exercise_sets = GetExcerciseSets(item.Id);
         }
+        return end;
+    }
+
+
+    public Excercises[] getUserAndNonCustomExercises(UserItem user){
+                runMySqlConnection();
+        MySqlCommand command = new MySqlCommand("sp_GetUserAndNonCustomExercises", conn);
+        command.CommandType = System.Data.CommandType.StoredProcedure;
+        command.Parameters.AddWithValue("p_user_id", user.Id);
+        //command.Connection.Open();
+        Excercises[] end = new Excercises[0]; 
+        int i=0;
+        var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            Excercises newExercise = new Excercises();
+            newExercise.id = (int)reader["id"];
+            newExercise.category_id = (int)reader["category_id"];
+            newExercise.created_by_user_id = (int)reader["created_by_user_id"];
+            newExercise.is_custom = (bool)reader["is_custom"];
+            newExercise.description = (string)reader["description"];
+            newExercise.name = (string)reader["name"];
+            //newExercise.completed = (int)reader["completed"];
+
+            //end.Append(newWorkout);
+            //end.Concat([newWorkout]);
+            i++;
+            Array.Resize(ref end, i);
+            end[i-1] = newExercise;
+
+        }
+
+        
+        command.Connection.Close();
         return end;
     }
 

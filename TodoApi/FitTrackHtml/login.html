@@ -40,17 +40,26 @@
 
                 <div class="input-group">
                     <label for="reg-name">Felhasználónév</label>
-                    <input type="text" id="reg-name" required placeholder="minta123">
+                    <div class="input-wrap">
+                        <input type="text" id="reg-name" required placeholder="minta123">
+                        <span class="check-icon" aria-hidden="true">✓</span>
+                    </div>
                 </div>
 
                 <div class="input-group">
                     <label for="reg-email">E-mail cím</label>
-                    <input type="email" id="reg-email" required placeholder="minta@email.hu">
+                    <div class="input-wrap">
+                        <input type="email" id="reg-email" required placeholder="minta@email.hu">
+                        <span class="check-icon" aria-hidden="true">✓</span>
+                    </div>
                 </div>
 
                 <div class="input-group">
                     <label for="reg-password">Jelszó</label>
-                    <input type="password" id="reg-password" minlength="6" required placeholder="••••••••">
+                    <div class="input-wrap">
+                        <input type="password" id="reg-password" minlength="6" required placeholder="••••••••">
+                        <span class="check-icon" aria-hidden="true">✓</span>
+                    </div>
                 </div>
 
                 <button type="submit" class="submit-btn">Regisztráció</button>
@@ -76,18 +85,78 @@
             }
         }
 
-        // Példa bejelentkezés kezelésre
-        function handleLogin(event) {
+
+        async function postJson(path, data) {
+            const params = new URLSearchParams(data);
+
+            const response = await fetch(`${path}?${params}`, {
+                method: 'POST'
+            });
+            
+            // A válasz lehet JSON vagy sima szöveg is
+            const text = await response.text();
+            let body;
+            try { body = JSON.parse(text); } catch { body = text; }
+
+            if (!response.ok) {
+                const message = (body && body.message) || (typeof body === 'string' && body) || ('Hiba: ' + response.status);
+                throw new Error(message);
+            }
+            return body;
+        }
+    
+
+        // Bejelentkezés: POST /api/gym/AuthenticateLogin  { email, password }
+        async function handleLogin(event) {
             event.preventDefault();
-            const email = document.getElementById('login-email').value;
-            alert('Sikeres bejelentkezés! E-mail: ' + email);
+            const button = event.target.querySelector('.submit-btn');
+            button.disabled = true;
+
+            try {
+                await postJson('/api/gym/AuthenticateLogin', {
+                    email: document.getElementById('login-email').value,
+                    password: document.getElementById('login-password').value
+                });
+                window.location.href = 'index.html';
+            } catch (error) {
+                alert('Sikertelen bejelentkezés');
+            } finally {
+                button.disabled = false;
+            }
         }
 
-        // Példa regisztráció kezelésre
-        function handleRegister(event) {
+        // Regisztráció: POST /api/gym/RegisterUser  { username, password, email }
+        async function handleRegister(event) {
             event.preventDefault();
-            const name = document.getElementById('reg-name').value;
-            alert('Sikeres regisztráció! Üdvözlünk, ' + name + '!');
+            const button = event.target.querySelector('.submit-btn');
+            button.disabled = true;
+
+            const username = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            //console.log(username+" "+" "+email);
+            try {
+
+                await postJson('/api/gym/RegisterUser', {
+                    username: username,
+                    password: document.getElementById('reg-password').value,
+                    email: email
+                });
+
+                // Zöld pipák megjelenítése a mezők mellett
+                event.target.classList.add('success');
+                await new Promise(resolve => setTimeout(resolve, 300));
+                alert('Sikeres regisztráció! Üdvözlünk, ' + username + '! Most jelentkezz be.');
+                event.target.classList.remove('success');
+                event.target.reset();
+                //switchTab('index');
+                window.location.replace("/index.html");
+                document.getElementById('login-email').value = email;
+            } catch (error) {
+                event.target.classList.remove('success');
+                alert('Sikertelen regisztráció');
+            } finally {
+                button.disabled = false;
+            }
         }
     </script>
 

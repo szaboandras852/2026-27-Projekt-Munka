@@ -107,3 +107,38 @@ body {
 .submit-btn:hover {
     background-color: #00B894;
 }
+
+/* Sikeres regisztráció: zöld pipa a mezők jobb oldalán */
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap input {
+    width: 100%;
+}
+
+.form#register .input-wrap input {
+    padding-right: 38px;
+}
+
+.check-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%) scale(0.5);
+    color: #00B894;
+    font-size: 18px;
+    font-weight: bold;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.form.success .check-icon {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
+.form.success .input-wrap input {
+    border-color: #00B894;
+}

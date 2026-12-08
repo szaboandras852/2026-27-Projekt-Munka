@@ -51,13 +51,11 @@ public class GymController : ControllerBase
     }*/
 //https://dev.to/esdanielgomez/rest-api-with-aspnet-and-mysql-5c6h
 
-    [HttpPut("RegisterUser")]
+    [HttpPost("RegisterUser")]
     [ProducesResponseType<String>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
 public IActionResult  RegisterUser(String username, String password, String email)
 {
-
-    //if (gymContext.isEmailInUser(email)) return Conflict( "Email már felhasználva" );
 
     UserItem user = new UserItem();
     user.username = username;
@@ -145,7 +143,7 @@ public IActionResult  CreateWorkout()
     
 }
 
-[HttpPost("Createexcercise")]
+[HttpPost("CreateExcercise")]
 [ProducesResponseType<String>(StatusCodes.Status200OK)]
 [ProducesResponseType(StatusCodes.Status206PartialContent)]
 [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -179,7 +177,7 @@ public IActionResult  CreateExcerciseSet()
     return BadRequest();
 }
 
-    [HttpPut("AuthenticateLogin")]
+    [HttpPost("AuthenticateLogin")]
     [ProducesResponseType<String>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
 public  IActionResult AuthenticateLogin( String password, String email)
@@ -212,6 +210,22 @@ public IActionResult GetUserWorkouts()
     return Ok(gymContext.getUserWorkouts(user.Id));
     
 }
+
+[HttpGet("GetUserAllowedExercises")]
+[ProducesResponseType(StatusCodes.Status401Unauthorized)]
+[ProducesResponseType(StatusCodes.Status400BadRequest)]
+[ProducesResponseType(StatusCodes.Status404NotFound)]
+[ProducesResponseType(StatusCodes.Status200OK)]
+public IActionResult GetUserAllowedExercises()
+{
+    UserItem user = gymContext.getUserByCookie(HttpContext.Request.Cookies["session"]);
+    if(user.Id==-1) return NotFound("Nincs ilyen felhasználó");
+    return Ok(gymContext.getUserAndNonCustomExercises(user));
+    
+}
+
+
+
 [HttpGet("GetAllUsers")]
 public List<UserItem> GetAllUsers()
 {
