@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Gép: localhost:3306
--- Létrehozás ideje: 2026. Nov 17. 09:54
+-- Létrehozás ideje: 2026. Dec 09. 10:58
 -- Kiszolgáló verziója: 5.7.24
 -- PHP verzió: 8.3.1
 
@@ -27,12 +27,109 @@ DELIMITER $$
 --
 -- Eljárások
 --
+DROP PROCEDURE IF EXISTS `sp_AddCategory`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_AddCategory` (IN `p_name` VARCHAR(50), IN `p_icon` VARCHAR(50))   BEGIN
+    INSERT INTO `categories` (`name`, `icon`)
+    VALUES (p_name, p_icon);
+END$$
+
 DROP PROCEDURE IF EXISTS `sp_ChangePassword`$$
 CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_ChangePassword` (IN `p_user_id` INT, IN `p_new_password_hash` VARCHAR(255))   BEGIN
 	UPDATE users
     SET password_hash = p_new_password_hash,
     	updated_at = CURRENT_TIMESTAMP
     WHERE id = p_user_id AND is_deleted = 0;
+END$$
+
+DROP PROCEDURE IF EXISTS `sp_CreateExercise`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_CreateExercise` (IN `p_category_id` INT(11), IN `p_created_by_user_id` INT(11), IN `p_name` VARCHAR(100), IN `p_description` TEXT, IN `p_is_custom` TINYINT(1))   BEGIN
+    INSERT INTO `exercises` (
+
+        `category_id`,
+        `created_by_user_id`,
+        `name`,
+        `description`,
+        `is_custom`
+    )
+    VALUES (
+
+        p_category_id,
+        p_created_by_user_id,
+        p_name,
+        p_description,
+        p_is_custom
+    );
+END$$
+
+DROP PROCEDURE IF EXISTS `sp_CreateExerciseSet`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_CreateExerciseSet` (IN `p_workout_exercise_id` INT(11), IN `p_set_number` INT(11), IN `p_weight_kg` DECIMAL(5,2), IN `p_reps` INT(11), IN `p_rest_time_seconds` INT(11), IN `p_completed` TINYINT(1))   BEGIN
+    INSERT INTO `exercise_sets` (
+        `workout_exercise_id`,
+        `set_number`,
+        `weight_kg`,
+        `reps`,
+        `rest_time_seconds`,
+        `completed`
+    )
+    VALUES (
+        p_workout_exercise_id,
+        p_set_number,
+        p_weight_kg,
+        p_reps,
+        p_rest_time_seconds,
+        p_completed
+    );
+END$$
+
+DROP PROCEDURE IF EXISTS `sp_CreateUserStat`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_CreateUserStat` (IN `p_user_id` INT(11), IN `p_recorded_at` DATE, IN `p_weight_kg` DECIMAL(5,2), IN `p_body_fat_percentage` DECIMAL(4,2))   BEGIN
+    INSERT INTO `user_stats` (
+        `user_id`,
+        `recorded_at`,
+        `weight_kg`,
+        `body_fat_percentage`
+    )
+    VALUES (
+        p_user_id,
+        p_recorded_at,
+        p_weight_kg,
+        p_body_fat_percentage
+    );
+END$$
+
+DROP PROCEDURE IF EXISTS `sp_CreateWorkout`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_CreateWorkout` (IN `p_user_id` INT, IN `p_title` VARCHAR(100), IN `p_workout_date` DATETIME, IN `p_duration_minutes` INT, IN `p_notes` TEXT)   BEGIN
+    INSERT INTO workouts (
+        user_id,
+        title,
+        workout_date,
+        duration_minutes,
+        notes
+    )
+    VALUES (
+        p_user_id,
+        p_title,
+        p_workout_date,
+        p_duration_minutes,
+        p_notes
+    );
+
+END$$
+
+DROP PROCEDURE IF EXISTS `sp_CreateWorkoutExercise`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_CreateWorkoutExercise` (IN `p_workout_id` INT(11), IN `p_exercise_id` INT(11), IN `p_order_index` INT(11))   BEGIN
+    INSERT INTO `workout_exercises` (
+
+        `workout_id`,
+        `exercise_id`,
+        `order_index`
+    )
+    VALUES (
+
+        p_workout_id,
+        p_exercise_id,
+        p_order_index
+    );
 END$$
 
 DROP PROCEDURE IF EXISTS `sp_GetAllCategories`$$
@@ -43,14 +140,26 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetAllCategories` ()   BEGIN
     ORDER BY name ASC;
 END$$
 
+DROP PROCEDURE IF EXISTS `sp_GetCategoryById`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetCategoryById` (IN `p_id` INT(11))   BEGIN
+    SELECT
+        `id`,
+        `name`,
+        `icon`,
+        `created_at`,
+        `updated_at`,
+        `deleted_at`,
+        `is_deleted`
+    FROM `categories`
+    WHERE `id` = p_id;
+END$$
+
 DROP PROCEDURE IF EXISTS `sp_GetExerciseById`$$
 CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetExerciseById` (IN `p_exercise_id` INT)   BEGIN
     SELECT id, category_id, created_by_user_id, name, description, is_custom 
     FROM exercises 
     WHERE id = p_exercise_id AND is_deleted = 0;
 END$$
-
-
 
 DROP PROCEDURE IF EXISTS `sp_GetExerciseMaxWeights`$$
 CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetExerciseMaxWeights` (IN `p_user_id` INT, IN `p_exercise_id` INT)   BEGIN
@@ -70,11 +179,43 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetExerciseMaxWeights` (IN `p_us
     ORDER BY w.workout_date ASC;
 END$$
 
+DROP PROCEDURE IF EXISTS `sp_GetExercisesByUserId`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetExercisesByUserId` (IN `p_user_id` INT(11))   BEGIN
+    SELECT
+        `id`,
+        `category_id`,
+        `created_by_user_id`,
+        `name`,
+        `description`,
+        `is_custom`,
+        `created_at`,
+        `updated_at`,
+        `deleted_at`,
+        `is_deleted`
+    FROM `exercises`
+    WHERE `created_by_user_id` = p_user_id
+      AND `is_deleted` = 0;
+END$$
+
 DROP PROCEDURE IF EXISTS `sp_GetExerciseSetById`$$
 CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetExerciseSetById` (IN `p_set_id` INT)   BEGIN
     SELECT id, workout_exercise_id, set_number, weight_kg, reps, rest_time_seconds, completed
     FROM exercise_sets
     WHERE id = p_set_id AND is_deleted = 0;
+END$$
+
+DROP PROCEDURE IF EXISTS `sp_GetExerciseSetByWorkoutExerciseId`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetExerciseSetByWorkoutExerciseId` (IN `p_workout_exercise_id` INT(11))   BEGIN
+    SELECT id, workout_exercise_id, set_number, weight_kg, reps, rest_time_seconds, completed
+    FROM exercise_sets
+    WHERE workout_exercise_id = p_workout_exercise_id AND is_deleted = 0;
+END$$
+
+DROP PROCEDURE IF EXISTS `sp_GetUserAndNonCustomExercises`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetUserAndNonCustomExercises` (IN `p_user_id` INT(11))   BEGIN
+    SELECT id, category_id, created_by_user_id, name, description, is_custom 
+    FROM exercises
+    WHERE (created_by_user_id = p_user_id OR is_custom != 1) AND is_deleted = 0;
 END$$
 
 DROP PROCEDURE IF EXISTS `sp_GetUserByAuthCode`$$
@@ -106,6 +247,13 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetUserStatById` (IN `p_stat_id`
     WHERE id = p_stat_id AND is_deleted = 0;
 END$$
 
+DROP PROCEDURE IF EXISTS `sp_GetUserStatByUserId`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetUserStatByUserId` (IN `p_user_id` INT(11))   BEGIN
+    SELECT id, user_id, recorded_at, weight_kg, body_fat_percentage
+    FROM user_stats
+    WHERE user_id = p_stat_id AND is_deleted = 0;
+END$$
+
 DROP PROCEDURE IF EXISTS `sp_GetUserWeightProgress`$$
 CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetUserWeightProgress` (IN `p_user_id` INT, IN `p_start_date` DATE, IN `p_end_date` DATE)   BEGIN
     SELECT 
@@ -118,16 +266,6 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetUserWeightProgress` (IN `p_us
       AND is_deleted = 0
     ORDER BY recorded_at ASC;
 END$$
-
-
-DROP PROCEDURE IF EXISTS `sp_GetWorkoutExercises`$$
-CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetWorkoutExercises` (IN `p_workout_id` INT)   BEGIN
-    SELECT id, workout_id, exercise_id, order_index, deleted_at, is_deleted, updated_at, created_at
-    FROM workout_exercises
-    WHERE workout_id = p_workout_id AND is_deleted = 0
-    ORDER BY created_at DESC;
-END$$
-
 
 DROP PROCEDURE IF EXISTS `sp_GetUserWorkouts`$$
 CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetUserWorkouts` (IN `p_user_id` INT)   BEGIN
@@ -162,6 +300,14 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetWorkoutDetails` (IN `p_workou
       AND we.is_deleted = 0 
       AND es.is_deleted = 0
     ORDER BY we.order_index ASC, es.set_number ASC;
+END$$
+
+DROP PROCEDURE IF EXISTS `sp_GetWorkoutExercises`$$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_GetWorkoutExercises` (IN `p_workout_id` INT)   BEGIN
+    SELECT id, workout_id, exercise_id, order_index, deleted_at, is_deleted, updated_at, created_at
+    FROM workout_exercises
+    WHERE workout_id = p_workout_id AND is_deleted = 0
+    ORDER BY created_at DESC;
 END$$
 
 DROP PROCEDURE IF EXISTS `sp_RegisterUser`$$
@@ -248,7 +394,7 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_UpdateExerciseSet` (IN `p_set_id
 END$$
 
 DROP PROCEDURE IF EXISTS `sp_UpdateUser`$$
-CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_UpdateUser` (IN `p_user_id` INT, IN `p_username` VARCHAR(50), IN `p_email` VARCHAR(255), IN `p_authentication_code` VARCHAR(255),IN `p_password_hash` VARCHAR(255) )   BEGIN
+CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_UpdateUser` (IN `p_user_id` INT, IN `p_username` VARCHAR(50), IN `p_email` VARCHAR(255), IN `p_authentication_code` VARCHAR(255), IN `p_password_hash` VARCHAR(255))   BEGIN
     DECLARE email_owner INT DEFAULT 0;
 
     SELECT COUNT(*) INTO email_owner 
@@ -314,235 +460,6 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `sp_UpdateWorkoutDetails` (IN `p_wor
     WHERE id = p_workout_id AND is_deleted = 0;
 END$$
 
-DROP PROCEDURE IF EXISTS `sp_AddCategory`$$
-
-CREATE PROCEDURE sp_AddCategory(
-    IN p_name varchar(50),
-    IN p_icon varchar(50)
-)
-BEGIN
-    INSERT INTO `categories` (`name`, `icon`)
-    VALUES (p_name, p_icon);
-END $$
-
-
-
-
-
-DROP PROCEDURE IF EXISTS `sp_GetCategoryById`$$
-
-CREATE PROCEDURE sp_GetCategoryById(
-    IN p_id int(11)
-)
-BEGIN
-    SELECT
-        `id`,
-        `name`,
-        `icon`,
-        `created_at`,
-        `updated_at`,
-        `deleted_at`,
-        `is_deleted`
-    FROM `categories`
-    WHERE `id` = p_id;
-END $$
-
-
-
-DROP PROCEDURE IF EXISTS `sp_GetExercisesByUserId`$$
-
-CREATE PROCEDURE sp_GetExercisesByUserId(
-    IN p_user_id int(11)
-)
-BEGIN
-    SELECT
-        `id`,
-        `category_id`,
-        `created_by_user_id`,
-        `name`,
-        `description`,
-        `is_custom`,
-        `created_at`,
-        `updated_at`,
-        `deleted_at`,
-        `is_deleted`
-    FROM `exercises`
-    WHERE `created_by_user_id` = p_user_id
-      AND `is_deleted` = 0;
-END $$
-
-
-
-DROP PROCEDURE IF EXISTS `sp_CreateExercise`$$
-
-CREATE PROCEDURE sp_CreateExercise(
-
-    IN p_category_id int(11),
-    IN p_created_by_user_id int(11),
-    IN p_name varchar(100),
-    IN p_description text,
-    IN p_is_custom tinyint(1)
-)
-BEGIN
-    INSERT INTO `exercises` (
-
-        `category_id`,
-        `created_by_user_id`,
-        `name`,
-        `description`,
-        `is_custom`
-    )
-    VALUES (
-
-        p_category_id,
-        p_created_by_user_id,
-        p_name,
-        p_description,
-        p_is_custom
-    );
-END $$
-
-DROP PROCEDURE IF EXISTS `sp_CreateWorkoutExercise`$$
-CREATE PROCEDURE sp_CreateWorkoutExercise(
-
-    IN p_workout_id int(11),
-    IN p_exercise_id int(11),
-    IN p_order_index int(11)
-)
-BEGIN
-    INSERT INTO `workout_exercises` (
-
-        `workout_id`,
-        `exercise_id`,
-        `order_index`
-    )
-    VALUES (
-
-        p_workout_id,
-        p_exercise_id,
-        p_order_index
-    );
-END $$
-
-
-
-
-DROP PROCEDURE IF EXISTS `sp_GetUserStatByUserId`$$
-CREATE PROCEDURE sp_GetUserStatByUserId(
-    IN p_user_id int(11)
-)
-BEGIN
-    SELECT id, user_id, recorded_at, weight_kg, body_fat_percentage
-    FROM user_stats
-    WHERE user_id = p_stat_id AND is_deleted = 0;
-END $$
-
-
-
-
-DROP PROCEDURE IF EXISTS `sp_CreateUserStat`$$
-
-CREATE PROCEDURE sp_CreateUserStat(
-    IN p_user_id int(11),
-    IN p_recorded_at date,
-    IN p_weight_kg decimal(5,2),
-    IN p_body_fat_percentage decimal(4,2)
-)
-BEGIN
-    INSERT INTO `user_stats` (
-        `user_id`,
-        `recorded_at`,
-        `weight_kg`,
-        `body_fat_percentage`
-    )
-    VALUES (
-        p_user_id,
-        p_recorded_at,
-        p_weight_kg,
-        p_body_fat_percentage
-    );
-END $$
-
-
-DROP PROCEDURE IF EXISTS `sp_GetUserAndNonCustomExercises`$$
-CREATE PROCEDURE sp_GetUserAndNonCustomExercises(
-    IN p_user_id int(11)
-)
-BEGIN
-    SELECT id, category_id, created_by_user_id, name, description, is_custom 
-    FROM exercises
-    WHERE (created_by_user_id = p_user_id OR is_custom != 1) AND is_deleted = 0;
-END $$
-
-
-DROP PROCEDURE IF EXISTS `sp_GetExerciseSetByWorkoutExerciseId`$$
-CREATE PROCEDURE sp_GetExerciseSetByWorkoutExerciseId(
-    IN p_workout_exercise_id int(11)
-)
-BEGIN
-    SELECT id, workout_exercise_id, set_number, weight_kg, reps, rest_time_seconds, completed
-    FROM exercise_sets
-    WHERE workout_exercise_id = p_workout_exercise_id AND is_deleted = 0;
-END $$
-
-
-
-DROP PROCEDURE IF EXISTS `sp_CreateExerciseSet`$$
-
-CREATE PROCEDURE sp_CreateExerciseSet(
-    IN p_workout_exercise_id int(11),
-    IN p_set_number int(11),
-    IN p_weight_kg decimal(5,2),
-    IN p_reps int(11),
-    IN p_rest_time_seconds int(11),
-    IN p_completed tinyint(1)
-)
-BEGIN
-    INSERT INTO `exercise_sets` (
-        `workout_exercise_id`,
-        `set_number`,
-        `weight_kg`,
-        `reps`,
-        `rest_time_seconds`,
-        `completed`
-    )
-    VALUES (
-        p_workout_exercise_id,
-        p_set_number,
-        p_weight_kg,
-        p_reps,
-        p_rest_time_seconds,
-        p_completed
-    );
-END $$
-
-DROP PROCEDURE IF EXISTS `sp_CreateWorkout`$$
-CREATE PROCEDURE sp_CreateWorkout(
-    IN p_user_id INT,
-    IN p_title VARCHAR(100),
-    IN p_workout_date DATETIME,
-    IN p_duration_minutes INT,
-    IN p_notes TEXT    
-)
-BEGIN
-    INSERT INTO workouts (
-        user_id,
-        title,
-        workout_date,
-        duration_minutes,
-        notes
-    )
-    VALUES (
-        p_user_id,
-        p_title,
-        p_workout_date,
-        p_duration_minutes,
-        p_notes
-    );
-
-END $$
-
-
 DELIMITER ;
 
 -- --------------------------------------------------------
@@ -594,6 +511,20 @@ CREATE TABLE `exercises` (
   `deleted_at` timestamp NULL DEFAULT NULL,
   `is_deleted` tinyint(1) NOT NULL DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
+-- A tábla adatainak kiíratása `exercises`
+--
+
+INSERT INTO `exercises` (`id`, `category_id`, `created_by_user_id`, `name`, `description`, `is_custom`, `created_at`, `updated_at`, `deleted_at`, `is_deleted`) VALUES
+(1, 1, NULL, 'Fekvenyomás rúddal', 'alapgyakorlat', 0, '2026-12-09 10:18:10', '2026-12-09 10:18:10', NULL, 0),
+(2, 1, NULL, 'Ferdepados kézisúlyzós nyomás', 'felső mellizom', 0, '2026-12-09 10:18:10', '2026-12-09 10:18:10', NULL, 0),
+(3, 2, NULL, 'Lehúzás mellhez', 'széles hátizom', 0, '2026-12-09 10:18:10', '2026-12-09 10:18:10', NULL, 0),
+(4, 2, NULL, 'Evezés rúddal', 'hátvastagság', 0, '2026-12-09 10:18:10', '2026-12-09 10:18:10', NULL, 0),
+(5, 3, NULL, 'Guggolás', 'alapgyakorlat', 0, '2026-12-09 10:18:10', '2026-12-09 10:18:10', NULL, 0),
+(6, 3, NULL, 'Lábtoló', 'comb és farizom', 0, '2026-12-09 10:18:10', '2026-12-09 10:18:10', NULL, 0),
+(7, 4, NULL, 'Vállból nyomás', 'alapgyakorlat', 0, '2026-12-09 10:18:10', '2026-12-09 10:18:10', NULL, 0),
+(8, 5, NULL, 'Bicepsz állva rúddal', 'bicepsz', 0, '2026-12-09 10:18:10', '2026-12-09 10:18:10', NULL, 0);
 
 -- --------------------------------------------------------
 
@@ -806,7 +737,7 @@ ALTER TABLE `categories`
 -- AUTO_INCREMENT a táblához `exercises`
 --
 ALTER TABLE `exercises`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT a táblához `exercise_sets`
