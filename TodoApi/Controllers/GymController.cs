@@ -182,7 +182,7 @@ public IActionResult  CreateExcerciseSet()
     [ProducesResponseType(StatusCodes.Status404NotFound)]
 public  IActionResult AuthenticateLogin( String password, String email)
 {
-    jwtService.ValidateJWT( jwtService.CreateToken());
+    //jwtService.ValidateJWT( jwtService.CreateToken());
     
     String auth_token = gymContext.authenticateLogin(email, password); 
     if(auth_token.IsNullOrEmpty()) return NotFound("Nem jó az email vagy jelszó");

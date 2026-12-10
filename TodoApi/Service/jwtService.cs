@@ -3,6 +3,7 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
+using TodoApi.Models;
 
 
 namespace Service
@@ -15,7 +16,7 @@ namespace Service
                 KeyId = "hmac-key-1"
             };
         static JsonWebTokenHandler handler = new JsonWebTokenHandler();
-        public static string CreateToken()
+        public static string CreateToken(UserItem user)
         {
 
 
@@ -25,13 +26,12 @@ namespace Service
                 Audience = "fittrack-api",
                 Subject = new ClaimsIdentity(new[]
                 {
-                    new Claim("age", "42"), 
-                    new Claim("name", "Alice"),
-                    new Claim("role", "admin")
+                    new Claim("email", user.email), 
+                    new Claim("name", user.username)
                 }),
                 IssuedAt = DateTime.UtcNow,//new DateTime(2026, 11, 15, 9, 0, 0, DateTimeKind.Utc),
                 NotBefore = new DateTime(2026, 11, 15, 9, 0, 0, DateTimeKind.Utc),
-                Expires = DateTime.UtcNow.AddMonths(1),//new DateTime(2026, 12, 25, 10, 0, 0, DateTimeKind.Utc),
+                Expires = DateTime.UtcNow.AddDays(7),//new DateTime(2026, 12, 25, 10, 0, 0, DateTimeKind.Utc),
                 SigningCredentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256)
             };
             string token = handler.CreateToken(descriptor);
@@ -42,7 +42,7 @@ namespace Service
             return token;
         }
 
-        public static async Task<bool> ValidateJWT(string token)
+        public static  UserItem ValidateJWT(string token)
         {
         var parameters = new TokenValidationParameters
         {
@@ -58,15 +58,24 @@ namespace Service
         };
 
         //string token = CreateToken(DateTime.UtcNow.AddHours(1));
-        TokenValidationResult result = await handler.ValidateTokenAsync(token, parameters);
-
+        TokenValidationResult result =  handler.ValidateToken(token, parameters);
+        UserItem user = new UserItem();
+        user.Id=-1;
+        if (!result.IsValid) return user;
+        
+        
+        var identity = (ClaimsIdentity)result.ClaimsIdentity;
+        user.Id=0;
+        user.email = identity.FindFirst("email")?.Value;
+        user.username = identity.FindFirst("name")?.Value;
+        //Console.WriteLine(user);
+        return user;
         Console.WriteLine($"valid: {result.IsValid}");
         Console.WriteLine("Exception: "+result.Exception);
 
  
 
-        var identity = (ClaimsIdentity)result.ClaimsIdentity;
-        Console.WriteLine($"name: {identity.FindFirst("name")?.Value}");
+        /*Console.WriteLine($"name: {identity.FindFirst("name")?.Value}");
         Console.WriteLine($"role: {identity.FindFirst("role")?.Value}");
 
         var jwt = new JsonWebToken(token);
@@ -92,7 +101,7 @@ namespace Service
             ClockSkew = TimeSpan.Zero
         });
         Console.WriteLine($"audience: {wrongAudience.IsValid} {wrongAudience.Exception.GetType().Name}");
-        return result.IsValid;
+        return result.IsValid;*/
         }
 
     }

@@ -8,6 +8,7 @@ using MySQL;
 using NuGet.Protocol;
 using TodoApi.Models;
 using System.Data;
+using Service;
 
 
 
@@ -46,7 +47,7 @@ public class GymContextToo
     //sql injection protection USEE!!!!!!
     public UserItem getUserByCookie(string cookie)
     {
-        runMySqlConnection();
+        /*runMySqlConnection();
         MySqlCommand command = new MySqlCommand("sp_GetUserByAuthCode", conn);
         command.CommandType = System.Data.CommandType.StoredProcedure;
         command.Parameters.AddWithValue("p_auth_code", cookie);
@@ -58,7 +59,16 @@ public class GymContextToo
         result.email = (string) reader["email"];
         result.username = (string) reader["username"];
         result.created_at = (DateTime) reader["created_at"];
-        reader.Close();
+        reader.Close();*/
+        UserItem result = new UserItem();
+        result =  jwtService.ValidateJWT(cookie);
+        if(result.Id == -1) return result;
+        result = getUserByEmail(result.email);
+        Console.WriteLine(result.Id);
+        Console.WriteLine(result.authentication_code);
+        Console.WriteLine(result.username);
+        Console.WriteLine(result.email);
+        Console.WriteLine(result.password_hash);
         return result;
     }
     public Boolean isValidCookie(string cookie)
@@ -191,14 +201,17 @@ public Boolean CreateUserStat(UserStats userStats, string cookie)
         Service.PasswordService passwordService = new Service.PasswordService();
         Service.CookieService cookieService = new Service.CookieService();
 
+
+        
+
         bool isGood = false;
         bool hasCode = false;
 
         string authentication_code = "AUTH CODE WORKS";
         if (!passwordService.VerifyPassword(user.password_hash, password))
             return null;
-
-        if (user.Id != -1)
+        return  jwtService.CreateToken(user);
+        /*if (user.Id != -1)
         {
             //if(!reader.IsDBNull(reader.GetOrdinal("authentication_code")))
             if (user.authentication_code != "")
@@ -221,7 +234,7 @@ public Boolean CreateUserStat(UserStats userStats, string cookie)
             }
         }
         
-        return authentication_code;
+        return authentication_code;*/
     }
 
     public UserItem getUserByEmail(string email)
@@ -380,7 +393,8 @@ public WorkOuts[] getUserWorkouts(int userId)
             Excercises newExercise = new Excercises();
             newExercise.id = (int)reader["id"];
             newExercise.category_id = (int)reader["category_id"];
-            newExercise.created_by_user_id = (int)reader["created_by_user_id"];
+            if(reader["created_by_user_id"] != DBNull.Value)
+                newExercise.created_by_user_id = (int)reader["created_by_user_id"];
             newExercise.is_custom = (bool)reader["is_custom"];
             newExercise.description = (string)reader["description"];
             newExercise.name = (string)reader["name"];
