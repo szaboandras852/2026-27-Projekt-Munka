@@ -1,0 +1,55 @@
+/* FitTrack – Statisztikák: fogyás, testsúly grafikon, heti edzések */
+
+.ft-bar {
+    --bs-progress-height: 10px;
+    --bs-progress-border-radius: 8px;
+}
+
+.ft-headline {
+    background: linear-gradient(135deg, rgba(0, 184, 148, 0.18), rgba(108, 92, 231, 0.18)), var(--ft-card);
+    border: 1px solid rgba(0, 184, 148, 0.35);
+}
+
+.ft-headline-number {
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.ft-weight-chart {
+    height: 240px;
+}
+
+.ft-weight-chart svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.ft-week-row {
+    display: grid;
+    grid-template-columns: 70px 1fr 40px;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.ft-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ft-border);
+    font-size: 14px;
+}
+
+.ft-entry:last-child {
+    border-bottom: 0;
+}
+
+@media (max-width: 991.98px) {
+    .ft-headline-number {
+        font-size: 34px;
+    }
+}

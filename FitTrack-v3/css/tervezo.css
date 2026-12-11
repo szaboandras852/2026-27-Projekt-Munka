@@ -1,0 +1,96 @@
+/* FitTrack – Edzés tervezése: gyakorlattár, tervezett gyakorlatok, közelgő edzések */
+
+.ft-library {
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.ft-lib-item {
+    background: var(--ft-inset);
+    border: 1px solid var(--ft-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.ft-lib-item strong {
+    font-size: 14px;
+}
+
+.ft-lib-item small {
+    color: var(--ft-muted);
+    font-size: 12px;
+}
+
+.ft-add-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--ft-border);
+    background: var(--ft-bg);
+    color: var(--ft-purple);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.ft-add-btn:hover {
+    background: var(--ft-purple);
+    border-color: var(--ft-purple);
+    color: #FFFFFF;
+}
+
+.ft-plan-item {
+    background: var(--ft-inset);
+    border: 1px solid var(--ft-border);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.ft-plan-item .form-control {
+    padding: 8px;
+    font-size: 14px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.ft-upcoming {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--ft-inset);
+    border: 1px solid var(--ft-border);
+    text-decoration: none;
+    color: var(--ft-text);
+}
+
+.ft-upcoming:hover {
+    color: var(--ft-text);
+    border-color: var(--ft-purple);
+}
+
+.ft-date-chip {
+    width: 48px;
+    text-align: center;
+    border-radius: 10px;
+    background: var(--ft-purple-bg);
+    color: #A79BFF;
+    padding: 6px 0;
+    flex-shrink: 0;
+    line-height: 1.1;
+}
+
+.ft-date-chip b {
+    display: block;
+    font-size: 18px;
+    color: var(--ft-text);
+}
+
+.ft-date-chip span {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}

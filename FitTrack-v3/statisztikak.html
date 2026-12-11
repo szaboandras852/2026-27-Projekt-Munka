@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="hu" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Statisztikák - FitTrack</title>
+    <link rel="icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/statisztikak.css">
+    <script src="store.js"></script>
+    <script>FT.guard();</script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg ft-navbar">
+        <div class="container-fluid p-0">
+            <a class="navbar-brand ft-logo" href="index.html"><span class="ft-logo-icon">F</span>FitTrack</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Menü megnyitása">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Kezdőlap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tervezo.html">Edzés tervezése</a></li>
+                    <li class="nav-item"><a class="nav-link" href="edzeseim.html">Edzéseim</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="statisztikak.html">Statisztikák</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+                    <a class="btn btn-primary" href="tervezo.html">+ Új edzés</a>
+                    <div class="dropdown">
+                        <button class="ft-avatar border-0 dropdown-toggle-no-caret" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Fiók menü" data-ft-initials>?</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header" data-ft-name></h6></li>
+                            <li><a class="dropdown-item" href="adatok.html">Adataim</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" data-ft-logout>Kijelentkezés</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container-fluid ft-container">
+        <div>
+            <h1 class="ft-page-title">Statisztikák</h1>
+            <p class="ft-page-subtitle">Így haladsz a célod felé.</p>
+        </div>
+
+        <div class="card ft-headline">
+            <div class="card-body p-4">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="ft-mini-label mb-2" id="headLabel">Súlyváltozás a kezdés óta</div>
+                        <div class="ft-headline-number" id="headNumber">0 kg</div>
+                        <p class="text-body-secondary mb-0 mt-2" id="headText">Rögzítsd rendszeresen a testsúlyodat, és itt látod a változást.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="d-flex justify-content-between small mb-2">
+                            <span>Kezdés: <b id="goalStart">–</b></span>
+                            <span>Most: <b id="goalNow">–</b></span>
+                            <span>Cél: <b id="goalTarget">–</b></span>
+                        </div>
+                        <div class="progress" style="--bs-progress-height:12px" role="progressbar" aria-label="Célhoz mért haladás">
+                            <div class="progress-bar ft-gradient" id="goalBar" style="width:0%"></div>
+                        </div>
+                        <div class="small text-body-secondary mt-2"><b class="text-body" id="goalPct">0%</b> a célodig vezető úton</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-6 col-xl-3"><div class="card h-100"><div class="card-body">
+                <span class="ft-stat-title">Jelenlegi súly</span>
+                <div class="ft-stat-value mt-2" id="kpiWeight">–</div>
+                <span class="ft-subtext" id="kpiWeightSub"></span>
+            </div></div></div>
+            <div class="col-6 col-xl-3"><div class="card h-100"><div class="card-body">
+                <span class="ft-stat-title">Hátralévő a célig</span>
+                <div class="ft-stat-value mt-2" id="kpiLeft">–</div>
+                <span class="ft-subtext" id="kpiLeftSub"></span>
+            </div></div></div>
+            <div class="col-6 col-xl-3"><div class="card h-100"><div class="card-body">
+                <span class="ft-stat-title">Testtömegindex (BMI)</span>
+                <div class="ft-stat-value mt-2" id="kpiBmi">–</div>
+                <span class="ft-subtext" id="kpiBmiSub"></span>
+            </div></div></div>
+            <div class="col-6 col-xl-3"><div class="card h-100"><div class="card-body">
+                <span class="ft-stat-title">Elvégzett edzések</span>
+                <div class="ft-stat-value mt-2" id="kpiWorkouts">0</div>
+                <span class="ft-subtext" id="kpiWorkoutsSub"></span>
+            </div></div></div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="fs-5 fw-bold">Testsúly alakulása</h2>
+                        <p class="text-body-secondary small">A szaggatott vonal a célsúlyod.</p>
+                        <div class="ft-weight-chart" id="weightChart"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="fs-5 fw-bold mb-3">Testsúly rögzítése</h2>
+                        <form class="d-flex flex-wrap gap-2 mb-3" id="weightForm">
+                            <input class="form-control flex-grow-1 w-auto" type="date" id="wDate" required aria-label="Dátum">
+                            <input class="form-control flex-shrink-0" type="number" id="wKg" min="30" max="300" step="0.1" required placeholder="kg" style="width:96px" aria-label="Testsúly (kg)">
+                            <button class="btn btn-primary" type="submit">Mentés</button>
+                        </form>
+                        <div class="ft-mini-label mb-1">Legutóbbi mérések</div>
+                        <div id="weightList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h2 class="fs-5 fw-bold mb-1">Heti edzések</h2>
+                                <p class="text-body-secondary small mb-0">Az elmúlt 8 hét, a heti célodhoz mérve</p>
+                            </div>
+                            <div class="text-end">
+                                <div class="ft-mini-label">Össz. megmozgatott súly</div>
+                                <div class="fw-bold" id="totalVolume">0 kg</div>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-column gap-2" id="weekBars"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="fs-5 fw-bold mb-1">Legjobb eredményeid</h2>
+                        <p class="text-body-secondary small">Gyakorlatonként a legnagyobb súly az elvégzett edzésekből</p>
+                        <div class="table-responsive">
+                            <table class="table ft-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>GYAKORLAT</th>
+                                        <th>LEGNAGYOBB SÚLY</th>
+                                        <th>ALKALOM</th>
+                                        <th>UTOLJÁRA</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recordRows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="layout.js"></script>
+    <script src="stats.js"></script>
+</body>
+
+</html>

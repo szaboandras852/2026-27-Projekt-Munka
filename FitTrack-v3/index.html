@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="hu" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FitTrack – Edzz okosabban, fejlődj láthatóan</title>
+    <link rel="icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+    <script src="store.js"></script>
+    <script>document.documentElement.classList.add(FT.session() ? 'ft-in' : 'ft-out');</script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg ft-navbar">
+        <div class="container-fluid p-0">
+            <a class="navbar-brand ft-logo" href="index.html"><span class="ft-logo-icon">F</span>FitTrack</a>
+            <div class="d-flex align-items-center gap-2 ms-auto" data-auth="out">
+                <a class="btn btn-outline-secondary" href="login.html">Bejelentkezés</a>
+                <a class="btn btn-primary d-none d-sm-inline-flex" href="login.html#register">Csatlakozom</a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Menü megnyitása" data-auth="in">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav" data-auth="in">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Kezdőlap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tervezo.html">Edzés tervezése</a></li>
+                    <li class="nav-item"><a class="nav-link" href="edzeseim.html">Edzéseim</a></li>
+                    <li class="nav-item"><a class="nav-link" href="statisztikak.html">Statisztikák</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+                    <a class="btn btn-primary" href="tervezo.html">+ Új edzés</a>
+                    <div class="dropdown">
+                        <button class="ft-avatar border-0 dropdown-toggle-no-caret" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Fiók menü" data-ft-initials>?</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header" data-ft-name></h6></li>
+                            <li><a class="dropdown-item" href="adatok.html">Adataim</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" data-ft-logout>Kijelentkezés</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ Hero ============ -->
+    <section class="ft-hero">
+        <div class="container-fluid ft-container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="ft-eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> Edzésterv • Napló • Statisztika • Közösség</span>
+                    <h1 class="ft-hero-title">Minden ismétlés <span class="ft-gradient-text">közelebb visz</span> a célodhoz.</h1>
+                    <p class="ft-hero-lead">Tervezd meg az edzéseidet, pipáld ki, amit elvégeztél, és nézd, ahogy a számok a te javadra változnak. Egyedül kezded – de nem egyedül csinálod.</p>
+                    <p class="ft-hello" data-auth="in">Szia, <span data-ft-name></span>! Folytassuk ott, ahol abbahagytad. 👋</p>
+                    <div class="d-flex flex-wrap gap-2" data-auth="out">
+                        <a class="btn btn-primary btn-lg" href="login.html#register">Kezdjük el – ingyen</a>
+                        <a class="btn btn-outline-secondary btn-lg" href="login.html">Már van fiókom</a>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2" data-auth="in">
+                        <a class="btn btn-primary btn-lg" href="tervezo.html">Edzés tervezése</a>
+                        <a class="btn btn-outline-secondary btn-lg" href="edzeseim.html">Edzéseim</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="ft-preview">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="ft-stat-title">Testsúly alakulása</span>
+                                    <span class="ft-example-chip" id="previewChip">Példa</span>
+                                </div>
+                                <div class="ft-big-number mb-1" id="previewChange">−2,4 kg</div>
+                                <span class="ft-subtext" id="previewSub">az elmúlt 4 hétben</span>
+                                <svg viewBox="0 0 300 110" class="w-100 mt-3" style="height:120px" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="heroLine" x1="0" x2="1" y1="0" y2="0">
+                                            <stop offset="0" stop-color="#6C5CE7" />
+                                            <stop offset="1" stop-color="#00B894" />
+                                        </linearGradient>
+                                        <linearGradient id="heroArea" x1="0" x2="0" y1="0" y2="1">
+                                            <stop offset="0" stop-color="#6C5CE7" stop-opacity=".35" />
+                                            <stop offset="1" stop-color="#6C5CE7" stop-opacity="0" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M0 20 C40 22 60 38 100 42 S160 58 200 70 S260 86 300 92 V110 H0 Z" fill="url(#heroArea)" />
+                                    <path d="M0 20 C40 22 60 38 100 42 S160 58 200 70 S260 86 300 92" stroke="url(#heroLine)" stroke-width="3.5" fill="none" />
+                                    <circle cx="300" cy="92" r="5" fill="#00B894" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card ft-preview-float">
+                            <div class="card-body p-3">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="ft-icon-box mint" style="width:32px;height:32px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span>
+                                    <span class="fw-bold small">Heti cél</span>
+                                </div>
+                                <div class="fw-bold fs-5 mb-2" id="previewWeek">3 / 4 edzés</div>
+                                <div class="progress" role="progressbar" aria-label="Heti cél">
+                                    <div class="progress-bar ft-gradient" id="previewWeekBar" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Funkciók ============ -->
+    <section class="ft-section">
+        <div class="container-fluid ft-container">
+            <h2 class="ft-section-title">Minden, ami az edzéshez kell</h2>
+            <p class="ft-section-lead mb-4">Nincs több jegyzetfüzet és elveszett számok. A FitTrack megjegyzi helyetted.</p>
+            <div class="row g-3">
+                <div class="col-md-6 col-xl-3">
+                    <div class="card h-100">
+                        <div class="card-body ft-feature">
+                            <span class="ft-icon-box "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg></span>
+                            <h3>Tervezd meg előre</h3>
+                            <p>Állítsd össze az edzést a gyakorlattárból: sorozatok, ismétlések, súlyok. Így edzés közben már csak csinálnod kell.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="card h-100">
+                        <div class="card-body ft-feature">
+                            <span class="ft-icon-box mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span>
+                            <h3>Pipáld ki, amit megcsináltál</h3>
+                            <p>Sorozatonként pipálhatsz, a végén egy kattintás, és az edzés bekerül az elvégzettek közé.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="card h-100">
+                        <div class="card-body ft-feature">
+                            <span class="ft-icon-box "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17 13.5 8.5l-5 5L2 7"/><path d="M16 17h6v-6"/></svg></span>
+                            <h3>Lásd a fejlődést</h3>
+                            <p>Testsúly, célhoz mért haladás, heti edzésszám és rekordok – minden egy helyen, érthetően.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="card h-100">
+                        <div class="card-body ft-feature">
+                            <span class="ft-icon-box mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                            <h3>Nem vagy egyedül</h3>
+                            <p>A közösségi térben megoszthatod az eredményeidet, és csatlakozhatsz a heti kihívásokhoz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Hogyan működik ============ -->
+    <section class="ft-section pt-0">
+        <div class="container-fluid ft-container">
+            <div class="card">
+                <div class="card-body p-4 p-lg-5">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-4">
+                            <h2 class="ft-section-title">Három lépés a kezdéshez</h2>
+                            <p class="text-body-secondary mb-0">Két perc az egész, utána már csak edzened kell.</p>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="row g-4">
+                                <div class="col-md-4"><div class="d-flex gap-3">
+                            <span class="ft-step-num">1</span>
+                            <div>
+                                <h3 class="fs-6 fw-bold mb-1">Regisztrálj, és add meg a céljaidat</h3>
+                                <p class="text-body-secondary small mb-0">Nem, testsúly, célsúly, heti edzésszám – ebből készül a személyes statisztikád.</p>
+                            </div>
+                        </div></div>
+                                <div class="col-md-4"><div class="d-flex gap-3">
+                            <span class="ft-step-num">2</span>
+                            <div>
+                                <h3 class="fs-6 fw-bold mb-1">Tervezd meg a következő edzést</h3>
+                                <p class="text-body-secondary small mb-0">Válassz gyakorlatokat, add meg a sorozatokat és a súlyokat.</p>
+                            </div>
+                        </div></div>
+                                <div class="col-md-4"><div class="d-flex gap-3">
+                            <span class="ft-step-num">3</span>
+                            <div>
+                                <h3 class="fs-6 fw-bold mb-1">Edz, pipálj, fejlődj</h3>
+                                <p class="text-body-secondary small mb-0">Kipipálod, elmented, és a statisztikák maguktól frissülnek.</p>
+                            </div>
+                        </div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Közösségi tér ============ -->
+    <section class="ft-section pt-0" id="kozosseg">
+        <div class="container-fluid ft-container">
+            <h2 class="ft-section-title">Közösségi tér</h2>
+            <p class="ft-section-lead mb-4">Oszd meg, amit elértél, szurkolj másoknak, és vegyél részt a heti kihívásban.</p>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card ft-challenge mb-4">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <span class="ft-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+                                <div>
+                                    <div class="ft-mini-label">Heti kihívás</div>
+                                    <div class="fw-bold">3 edzés 7 nap alatt</div>
+                                </div>
+                            </div>
+                            <p class="text-body-secondary small">Pipálj ki ezen a héten legalább 3 edzést, és oszd meg a közösséggel!</p>
+                            <div data-auth="in">
+                                <div class="d-flex justify-content-between small mb-1"><span>A te haladásod</span><b id="challengeText">0 / 3</b></div>
+                                <div class="progress mb-3" role="progressbar" aria-label="Kihívás"><div class="progress-bar ft-gradient" id="challengeBar" style="width:0%"></div></div>
+                                <a class="btn btn-primary w-100" href="edzeseim.html">Edzéseim megnyitása</a>
+                            </div>
+                            <a class="btn btn-primary w-100" href="login.html#register" data-auth="out">Csatlakozom a kihíváshoz</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <span class="ft-icon-box mint mb-3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                            <p class="ft-quote mb-2">„Nem kell tökéletesnek lenned. Csak el kell kezdened – és nem abbahagynod.”</p>
+                            <span class="text-body-secondary small">A FitTrack csapat mottója</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <!-- Bejegyzés írása (csak bejelentkezve) -->
+                            <form id="postForm" class="d-flex gap-3 mb-4" data-auth="in">
+                                <span class="ft-post-avatar" data-ft-initials>?</span>
+                                <div class="flex-grow-1">
+                                    <textarea class="form-control mb-2" id="postText" rows="2" maxlength="500" required
+                                        placeholder="Mit értél el ma? Oszd meg a közösséggel…"></textarea>
+                                    <div class="d-flex justify-content-end">
+                                        <button class="btn btn-primary" type="submit">Közzététel</button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="ft-empty mb-4" data-auth="out">
+                                <p class="mb-3">Jelentkezz be, hogy bejegyzést írhass és lájkolhass.</p>
+                                <a class="btn btn-primary" href="login.html">Bejelentkezés</a>
+                            </div>
+                            <div class="d-flex flex-column gap-3" id="feed"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Felhívás ============ -->
+    <section class="ft-section pt-0">
+        <div class="container-fluid ft-container">
+            <div class="ft-cta-band d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+                <div>
+                    <h2 class="mb-2">Az első lépés a legnehezebb.<br>A többit együtt csináljuk.</h2>
+                    <p class="mb-0 opacity-75">Ingyenes, és két perc alatt kész a fiókod.</p>
+                </div>
+                <a class="btn btn-light btn-lg" href="login.html#register" data-auth="out">Fiók létrehozása</a>
+                <a class="btn btn-light btn-lg" href="tervezo.html" data-auth="in">Következő edzés tervezése</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="ft-footer">
+        <div class="container-fluid ft-container d-flex flex-column flex-md-row justify-content-between gap-2">
+            <span class="ft-logo fs-6"><span class="ft-logo-icon" style="width:28px;height:28px;font-size:14px">F</span>FitTrack</span>
+            <span>© 2026 FitTrack – Edzz okosabban, fejlődj láthatóan.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="layout.js"></script>
+    <script src="home.js"></script>
+</body>
+
+</html>

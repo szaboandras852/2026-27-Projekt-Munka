@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="hu" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adataim - FitTrack</title>
+    <link rel="icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/adatok.css">
+    <script src="store.js"></script>
+    <script>FT.guard({ profile: false });</script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg ft-navbar">
+        <div class="container-fluid p-0">
+            <a class="navbar-brand ft-logo" href="index.html"><span class="ft-logo-icon">F</span>FitTrack</a>
+            <div class="ms-auto">
+                    <div class="dropdown">
+                        <button class="ft-avatar border-0 dropdown-toggle-no-caret" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Fiók menü" data-ft-initials>?</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header" data-ft-name></h6></li>
+                            <li><a class="dropdown-item" href="adatok.html">Adataim</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" data-ft-logout>Kijelentkezés</a></li>
+                        </ul>
+                    </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container-fluid ft-container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8">
+                <div class="mb-4">
+                    <span class="ft-eyebrow mb-3" id="stepChip">Utolsó lépés</span>
+                    <h1 class="ft-page-title mt-3" id="profileTitle">Üdv a FitTrackben! Mesélj magadról</h1>
+                    <p class="ft-page-subtitle" id="profileSubtitle">Ezekből számoljuk a statisztikáidat és a célodhoz mért haladást. Később bármikor módosíthatod.</p>
+                </div>
+
+                <form class="card" id="profileForm">
+                    <div class="card-body p-4">
+                        <section class="ft-form-section">
+                            <h2>Alapadatok</h2>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="p-name">Megjelenítendő név</label>
+                                    <input class="form-control" id="p-name" required maxlength="40" placeholder="pl. Kovács Anna">
+                                </div>
+                                <div class="col-md-6">
+                                    <span class="form-label d-block">Nem</span>
+                                    <div class="ft-segment" role="group" aria-label="Nem">
+                                        <input type="radio" class="btn-check" name="gender" id="g-ferfi" value="ferfi" required>
+                                        <label class="btn btn-outline-secondary" for="g-ferfi">Férfi</label>
+                                        <input type="radio" class="btn-check" name="gender" id="g-no" value="no">
+                                        <label class="btn btn-outline-secondary" for="g-no">Nő</label>
+                                        <input type="radio" class="btn-check" name="gender" id="g-egyeb" value="egyeb">
+                                        <label class="btn btn-outline-secondary" for="g-egyeb">Egyéb</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="p-birth">Születési év</label>
+                                    <input class="form-control" id="p-birth" type="number" min="1920" max="2015" required placeholder="pl. 1998">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="p-height">Magasság (cm)</label>
+                                    <input class="form-control" id="p-height" type="number" min="100" max="250" required placeholder="pl. 175">
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="ft-form-section">
+                            <h2>Testsúly</h2>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="p-weight">Jelenlegi testsúly (kg)</label>
+                                    <input class="form-control" id="p-weight" type="number" min="30" max="300" step="0.1" required placeholder="pl. 82">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="p-goal-weight">Célsúly (kg)</label>
+                                    <input class="form-control" id="p-goal-weight" type="number" min="30" max="300" step="0.1" required placeholder="pl. 75">
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="ft-form-section">
+                            <h2>Mi a fő célod?</h2>
+                            <div class="row g-3">
+                            <div class="col-6 col-md-3">
+                                <input type="radio" class="btn-check" name="goal" id="goal-fogyas" value="fogyas" required checked>
+                                <label class="ft-choice" for="goal-fogyas">
+                                    <span class="ft-icon-box "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg></span>
+                                    <strong>Fogyás</strong>
+                                    <small>Testzsír csökkentése</small>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="radio" class="btn-check" name="goal" id="goal-izom" value="izom" required>
+                                <label class="ft-choice" for="goal-izom">
+                                    <span class="ft-icon-box "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg></span>
+                                    <strong>Izomépítés</strong>
+                                    <small>Erő és izomtömeg</small>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="radio" class="btn-check" name="goal" id="goal-eronlet" value="eronlet" required>
+                                <label class="ft-choice" for="goal-eronlet">
+                                    <span class="ft-icon-box mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+                                    <strong>Erőnlét</strong>
+                                    <small>Állóképesség javítása</small>
+                                </label>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <input type="radio" class="btn-check" name="goal" id="goal-egeszseg" value="egeszseg" required>
+                                <label class="ft-choice" for="goal-egeszseg">
+                                    <span class="ft-icon-box mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></span>
+                                    <strong>Egészség</strong>
+                                    <small>Aktív, fitt életmód</small>
+                                </label>
+                            </div>
+                            </div>
+                        </section>
+
+                        <section class="ft-form-section">
+                            <h2>Edzési szokások</h2>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="p-level">Tapasztalat</label>
+                                    <select class="form-select" id="p-level">
+                                        <option value="kezdo">Kezdő (kevesebb mint 1 év)</option>
+                                        <option value="halado">Haladó (1–3 év)</option>
+                                        <option value="profi">Profi (3+ év)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="p-activity">Napi aktivitás</label>
+                                    <select class="form-select" id="p-activity">
+                                        <option value="ulo">Ülőmunka, keveset mozgok</option>
+                                        <option value="kozepes" selected>Közepesen aktív</option>
+                                        <option value="aktiv">Nagyon aktív</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label d-flex justify-content-between" for="p-weekly">
+                                        <span>Heti edzéscél</span>
+                                        <span><span class="ft-range-value" id="weeklyValue">3</span> edzés / hét</span>
+                                    </label>
+                                    <input type="range" class="form-range" id="p-weekly" min="1" max="7" value="3">
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="d-flex flex-column flex-sm-row justify-content-end gap-2">
+                            <a class="btn btn-outline-secondary" href="index.html" id="cancelBtn" hidden>Mégse</a>
+                            <button class="btn btn-primary btn-lg" type="submit" id="saveBtn">Mentés és tovább</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="layout.js"></script>
+    <script src="onboarding.js"></script>
+</body>
+
+</html>

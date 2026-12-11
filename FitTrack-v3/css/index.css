@@ -1,0 +1,267 @@
+/* FitTrack – Kezdőlap: hero, funkciók, lépések, közösségi tér, felhívás, lábléc */
+
+.ft-section-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+}
+
+.ft-section-lead {
+    color: var(--ft-muted);
+    font-size: 16px;
+    max-width: 620px;
+}
+
+.ft-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 0 56px;
+}
+
+.ft-hero::before {
+    content: '';
+    position: absolute;
+    width: 640px;
+    height: 640px;
+    right: -160px;
+    top: -220px;
+    background: radial-gradient(circle, rgba(108, 92, 231, 0.28), transparent 65%);
+    pointer-events: none;
+}
+
+.ft-hero::after {
+    content: '';
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    left: -200px;
+    bottom: -260px;
+    background: radial-gradient(circle, rgba(0, 184, 148, 0.16), transparent 65%);
+    pointer-events: none;
+}
+
+.ft-hero .ft-container {
+    position: relative;
+    z-index: 1;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.ft-hero-title {
+    font-size: 58px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin: 20px 0;
+}
+
+.ft-hero-lead {
+    color: var(--ft-muted);
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 540px;
+    margin-bottom: 32px;
+}
+
+.ft-hello {
+    color: var(--ft-mint);
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.ft-preview {
+    position: relative;
+    max-width: 480px;
+    margin-left: auto;
+}
+
+.ft-preview .card {
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.ft-preview-float {
+    position: absolute;
+    left: -48px;
+    bottom: -28px;
+    width: 230px;
+}
+
+.ft-example-chip {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ft-muted);
+    border: 1px solid var(--ft-border);
+    border-radius: 20px;
+    padding: 2px 8px;
+}
+
+.ft-section {
+    padding: 56px 0;
+}
+
+.ft-section .ft-container {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.ft-feature h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 16px 0 8px;
+}
+
+.ft-feature p {
+    color: var(--ft-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.ft-step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--ft-gradient);
+    color: #FFFFFF;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ft-post {
+    background: var(--ft-inset);
+    border: 1px solid var(--ft-border);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.ft-post-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ft-purple);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ft-post-avatar.brand {
+    background: linear-gradient(135deg, var(--ft-purple), var(--ft-mint));
+}
+
+.ft-post-author {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.ft-post-meta {
+    color: var(--ft-muted);
+    font-size: 12px;
+}
+
+.ft-post-text {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 12px 0;
+    white-space: pre-line;
+}
+
+.ft-like {
+    background: none;
+    border: 1px solid var(--ft-border);
+    color: var(--ft-muted);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.ft-like:hover,
+.ft-like.liked {
+    color: var(--ft-mint);
+    border-color: var(--ft-mint);
+    background: var(--ft-mint-bg);
+}
+
+.ft-quote {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.ft-cta-band {
+    background: linear-gradient(135deg, var(--ft-purple), #4A3FC0 45%, #0E8F75);
+    border-radius: 24px;
+    padding: 48px;
+}
+
+.ft-cta-band h2 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.ft-cta-band .btn-light {
+    --bs-btn-color: var(--ft-bg);
+    --bs-btn-font-weight: 700;
+}
+
+.ft-footer {
+    border-top: 1px solid var(--ft-border);
+    padding: 28px 0;
+    color: var(--ft-muted);
+    font-size: 14px;
+}
+
+.ft-footer .ft-container {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+@media (max-width: 991.98px) {
+    .ft-hero {
+        padding: 40px 0 32px;
+    }
+
+    .ft-hero-title {
+        font-size: 40px;
+    }
+
+    .ft-hero-lead {
+        font-size: 16px;
+    }
+
+    .ft-preview {
+        margin: 24px auto 0;
+    }
+
+    .ft-preview-float {
+        position: static;
+        width: auto;
+        margin-top: 16px;
+    }
+
+    .ft-section {
+        padding: 36px 0;
+    }
+
+    .ft-section-title {
+        font-size: 26px;
+    }
+
+    .ft-cta-band {
+        padding: 32px 24px;
+    }
+
+    .ft-cta-band h2 {
+        font-size: 26px;
+    }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hu" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edzés tervezése - FitTrack</title>
+    <link rel="icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/tervezo.css">
+    <script src="store.js"></script>
+    <script>FT.guard();</script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg ft-navbar">
+        <div class="container-fluid p-0">
+            <a class="navbar-brand ft-logo" href="index.html"><span class="ft-logo-icon">F</span>FitTrack</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Menü megnyitása">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Kezdőlap</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="tervezo.html">Edzés tervezése</a></li>
+                    <li class="nav-item"><a class="nav-link" href="edzeseim.html">Edzéseim</a></li>
+                    <li class="nav-item"><a class="nav-link" href="statisztikak.html">Statisztikák</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+                    <a class="btn btn-primary" href="tervezo.html">+ Új edzés</a>
+                    <div class="dropdown">
+                        <button class="ft-avatar border-0 dropdown-toggle-no-caret" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Fiók menü" data-ft-initials>?</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header" data-ft-name></h6></li>
+                            <li><a class="dropdown-item" href="adatok.html">Adataim</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" data-ft-logout>Kijelentkezés</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container-fluid ft-container">
+        <div>
+            <h1 class="ft-page-title">Edzés tervezése</h1>
+            <p class="ft-page-subtitle">Állítsd össze, mit fogsz csinálni – a többit mi megjegyezzük.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <form class="card" id="planForm" novalidate>
+                    <div class="card-body p-4">
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label" for="w-name">Edzés neve</label>
+                                <input class="form-control" id="w-name" list="presets" required maxlength="60" placeholder="pl. Mell &amp; Tricepsz">
+                                <datalist id="presets">
+                                    <option value="Mell &amp; Tricepsz">
+                                    <option value="Hát &amp; Bicepsz">
+                                    <option value="Láb nap">
+                                    <option value="Váll &amp; Has">
+                                    <option value="Teljes test">
+                                    <option value="Kardió">
+                                </datalist>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label" for="w-date">Dátum</label>
+                                <input class="form-control" id="w-date" type="date" required>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label" for="w-time">Időpont</label>
+                                <input class="form-control" id="w-time" type="time" value="18:00">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h2 class="fs-5 fw-bold mb-0">Gyakorlatok <span class="text-body-secondary fw-medium" id="planCount">(0)</span></h2>
+                        </div>
+                        <div class="d-flex flex-column gap-2 mb-4" id="planList"></div>
+
+                        <div class="ft-exercise p-3 mb-4">
+                            <div class="d-flex flex-column flex-md-row justify-content-between gap-2 mb-3">
+                                <h3 class="fs-6 fw-bold mb-0 align-self-md-center">Gyakorlattár</h3>
+                                <div class="d-flex gap-2">
+                                    <input id="libSearch" class="form-control" placeholder="Keresés..." aria-label="Gyakorlat keresése">
+                                    <select id="libFilter" class="form-select w-auto" aria-label="Izomcsoport">
+                                        <option value="">Mind</option>
+                                        <option>Mell</option>
+                                        <option>Hát</option>
+                                        <option>Láb</option>
+                                        <option>Váll</option>
+                                        <option>Kar</option>
+                                        <option>Has</option>
+                                        <option>Kardió</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row row-cols-1 row-cols-md-2 g-2 ft-library" id="library"></div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label" for="w-note">Megjegyzés <span class="text-body-secondary fw-normal">(nem kötelező)</span></label>
+                            <textarea class="form-control" id="w-note" rows="2" maxlength="300" placeholder="pl. Bemelegítés 10 perc futópadon"></textarea>
+                        </div>
+
+                        <div class="d-flex flex-column flex-sm-row justify-content-end gap-2">
+                            <button class="btn btn-outline-secondary" type="reset">Ürítés</button>
+                            <button class="btn btn-primary" type="submit">Edzés mentése</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h2 class="fs-5 fw-bold mb-0">Közelgő edzéseid</h2>
+                            <a class="small text-decoration-none" href="edzeseim.html">Összes →</a>
+                        </div>
+                        <div class="d-flex flex-column gap-2" id="upcoming"></div>
+                    </div>
+                </div>
+                <div class="card ft-challenge">
+                    <div class="card-body">
+                        <div class="ft-mini-label mb-2">Tipp</div>
+                        <p class="mb-0 small">Kezdőként 3–4 gyakorlat és gyakorlatonként 3 sorozat bőven elég. A súlyt akkor emeld, ha minden sorozat jól ment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="layout.js"></script>
+    <script src="planner.js"></script>
+</body>
+
+</html>

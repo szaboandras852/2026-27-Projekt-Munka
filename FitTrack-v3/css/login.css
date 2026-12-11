@@ -1,0 +1,86 @@
+/* FitTrack – Bejelentkezés és regisztráció */
+
+.ft-auth-page {
+    --bs-body-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0d1537 0%, #0F172A 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.ft-auth-card {
+    background-color: #3c4658;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.ft-auth-tabs .nav-link {
+    border-radius: 0;
+    background-color: #1E293B;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 15px;
+    transition: all 0.3s ease;
+}
+
+.ft-auth-tabs .nav-link.active {
+    background-color: var(--ft-mint);
+    color: #FFFFFF;
+}
+
+.ft-auth-body {
+    padding: 30px 25px;
+}
+
+.ft-auth-card .form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 5px;
+}
+
+.ft-auth-card .form-control {
+    background-color: #FFFFFF;
+    color: #212529;
+    border-color: #CCCCCC;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.ft-auth-card .form-control::placeholder {
+    color: #757575;
+}
+
+.ft-auth-card .form-control:focus {
+    background-color: #FFFFFF;
+    color: #212529;
+    border-color: #1E293B;
+    box-shadow: none;
+}
+
+.ft-auth-card .form-control.is-valid {
+    border-color: var(--ft-mint);
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2300B894' d='M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+}
+
+.ft-auth-submit {
+    --bs-btn-bg: #1E293B;
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--ft-mint);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-active-bg: var(--ft-mint);
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-disabled-bg: #1E293B;
+    --bs-btn-disabled-color: #FFFFFF;
+    --bs-btn-border-width: 0;
+    --bs-btn-border-radius: 6px;
+    --bs-btn-padding-y: 12px;
+    --bs-btn-font-size: 16px;
+    --bs-btn-font-weight: 700;
+}
