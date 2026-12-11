@@ -1,0 +1,560 @@
+/* =========================================================
+   FitTrack – Bootstrap 5 téma
+   A Bootstrap alapstílusát állítja át a FitTrack színeire,
+   és tartalmazza azokat az egyedi elemeket, amelyek a
+   Bootstrapben nincsenek meg (logó, sorozat táblázat stb.)
+   ========================================================= */
+
+:root {
+    --ft-bg: #0F172A;
+    --ft-card: #1E293B;
+    --ft-card-hover: #334155;
+    --ft-purple: #6C5CE7;
+    --ft-purple-hover: #5B4BC4;
+    --ft-purple-bg: rgba(108, 92, 231, 0.12);
+    --ft-mint: #00B894;
+    --ft-mint-hover: #00A383;
+    --ft-mint-bg: rgba(0, 184, 148, 0.15);
+    --ft-text: #F8FAFC;
+    --ft-muted: #94A3B8;
+    --ft-border: #334155;
+    --ft-inset: rgba(15, 23, 42, 0.45);
+    --ft-gradient: linear-gradient(90deg, var(--ft-purple), var(--ft-mint));
+}
+
+/* ---------- Bootstrap változók felülírása ---------- */
+[data-bs-theme=dark] {
+    --bs-body-bg: var(--ft-bg);
+    --bs-body-bg-rgb: 15, 23, 42;
+    --bs-body-color: var(--ft-text);
+    --bs-body-color-rgb: 248, 250, 252;
+    --bs-emphasis-color: #FFFFFF;
+    --bs-secondary-color: var(--ft-muted);
+    --bs-secondary-color-rgb: 148, 163, 184;
+    --bs-border-color: var(--ft-border);
+    --bs-secondary-bg: var(--ft-card);
+    --bs-tertiary-bg: var(--ft-card);
+    --bs-primary: var(--ft-purple);
+    --bs-primary-rgb: 108, 92, 231;
+    --bs-success: var(--ft-mint);
+    --bs-success-rgb: 0, 184, 148;
+    --bs-link-color: var(--ft-purple);
+    --bs-link-color-rgb: 108, 92, 231;
+    --bs-link-hover-color: var(--ft-purple-hover);
+    --bs-form-valid-color: var(--ft-mint);
+    --bs-form-valid-border-color: var(--ft-mint);
+    --bs-body-font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --bs-border-radius: 10px;
+    --bs-border-radius-sm: 6px;
+    --bs-border-radius-lg: 16px;
+}
+
+/* Gombok */
+.btn {
+    --bs-btn-font-size: 14px;
+    --bs-btn-border-radius: 10px;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--ft-purple);
+    --bs-btn-border-color: var(--ft-purple);
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--ft-purple-hover);
+    --bs-btn-hover-border-color: var(--ft-purple-hover);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-active-bg: var(--ft-purple-hover);
+    --bs-btn-active-border-color: var(--ft-purple-hover);
+    --bs-btn-padding-x: 20px;
+    --bs-btn-padding-y: 10px;
+    --bs-btn-font-weight: 600;
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--ft-text);
+    --bs-btn-border-color: var(--ft-border);
+    --bs-btn-hover-bg: rgba(255, 255, 255, 0.05);
+    --bs-btn-hover-border-color: var(--ft-border);
+    --bs-btn-hover-color: var(--ft-text);
+    --bs-btn-active-bg: rgba(255, 255, 255, 0.08);
+    --bs-btn-active-border-color: var(--ft-border);
+    --bs-btn-active-color: var(--ft-text);
+    --bs-btn-padding-x: 16px;
+    --bs-btn-padding-y: 10px;
+}
+
+.btn-success {
+    --bs-btn-bg: var(--ft-mint);
+    --bs-btn-border-color: var(--ft-mint);
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--ft-mint-hover);
+    --bs-btn-hover-border-color: var(--ft-mint-hover);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-active-bg: var(--ft-mint-hover);
+    --bs-btn-active-border-color: var(--ft-mint-hover);
+    --bs-btn-active-color: #FFFFFF;
+}
+
+/* Kártyák */
+.card {
+    --bs-card-bg: var(--ft-card);
+    --bs-card-border-color: var(--ft-border);
+    --bs-card-border-radius: 16px;
+    --bs-card-inner-border-radius: 15px;
+    --bs-card-spacer-x: 24px;
+    --bs-card-spacer-y: 24px;
+    --bs-card-color: var(--ft-text);
+}
+
+/* Űrlapelemek */
+.form-control,
+.form-select {
+    background-color: var(--ft-bg);
+    border-color: var(--ft-border);
+    color: var(--ft-text);
+    padding: 11px 13px;
+}
+
+.form-select {
+    padding-right: 36px;
+}
+
+.form-control::placeholder {
+    color: var(--ft-muted);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--ft-bg);
+    color: var(--ft-text);
+    border-color: var(--ft-purple);
+    box-shadow: 0 0 0 0.2rem rgba(108, 92, 231, 0.25);
+}
+
+/* Táblázatok */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--ft-text);
+    --bs-table-border-color: var(--ft-border);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.03);
+    --bs-table-hover-color: var(--ft-text);
+}
+
+/* Folyamatjelző */
+.progress {
+    --bs-progress-bg: rgba(255, 255, 255, 0.08);
+    --bs-progress-height: 8px;
+    --bs-progress-border-radius: 4px;
+}
+
+.progress-bar.ft-gradient,
+.ft-gradient {
+    background: var(--ft-gradient);
+}
+
+/* Felugró ablak */
+.modal {
+    --bs-modal-bg: var(--ft-card);
+    --bs-modal-border-color: var(--ft-border);
+    --bs-modal-border-radius: 16px;
+    --bs-modal-inner-border-radius: 15px;
+    --bs-modal-padding: 24px;
+}
+
+.modal-backdrop {
+    --bs-backdrop-opacity: 0.65;
+}
+
+/* ---------- Fejléc / navigáció ---------- */
+.ft-navbar {
+    background-color: var(--ft-card);
+    border-bottom: 1px solid var(--ft-border);
+    padding: 16px 32px;
+}
+
+.ft-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ft-text) !important;
+}
+
+.ft-logo-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--ft-purple), var(--ft-mint));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.ft-navbar .nav-link {
+    color: var(--ft-muted);
+    font-weight: 500;
+    font-size: 15px;
+    padding: 8px 12px !important;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.ft-navbar .nav-link:hover,
+.ft-navbar .nav-link.active {
+    color: var(--ft-text);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.ft-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--ft-purple);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    border: 2px solid var(--ft-border);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.ft-avatar:hover {
+    color: #FFFFFF;
+    background-color: var(--ft-purple-hover);
+}
+
+/* ---------- Tartalom ---------- */
+.ft-container {
+    max-width: 1400px;
+    padding: 32px;
+}
+
+.ft-page-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.ft-page-subtitle {
+    color: var(--ft-muted);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* Statisztika kártyák */
+.ft-stat-title {
+    color: var(--ft-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.ft-stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(108, 92, 231, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.ft-stat-value {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.ft-big-number {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.ft-subtext {
+    font-size: 13px;
+    color: var(--ft-mint);
+    font-weight: 500;
+}
+
+/* Címkék és jelvények */
+.ft-badge-live {
+    background-color: var(--ft-mint-bg);
+    color: var(--ft-mint);
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ft-badge-live::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: var(--ft-mint);
+    border-radius: 50%;
+}
+
+.ft-tag {
+    background: var(--ft-purple-bg);
+    color: var(--ft-purple);
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ft-value-badge {
+    background: rgba(108, 92, 231, 0.1);
+    color: var(--ft-purple);
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+/* Edzés: gyakorlat blokk és sorozatok */
+.ft-exercise {
+    background-color: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--ft-border);
+    border-radius: 10px;
+}
+
+.ft-exercise-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.ft-sets-table th {
+    font-size: 12px;
+    color: var(--ft-muted);
+    font-weight: 500;
+    padding: 0 0 10px;
+}
+
+.ft-sets-table td {
+    padding: 8px 0;
+}
+
+.form-control.ft-set-input {
+    width: 70px;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.ft-set-check {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--ft-border);
+    background-color: var(--ft-bg);
+    color: var(--ft-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.ft-set-check:hover {
+    color: var(--ft-text);
+}
+
+.ft-set-check.completed {
+    background-color: var(--ft-mint);
+    border-color: var(--ft-mint);
+    color: #FFFFFF;
+}
+
+.ft-btn-add-set {
+    background: none;
+    border: 1px dashed var(--ft-border);
+    color: var(--ft-muted);
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.ft-btn-add-set:hover {
+    border-color: var(--ft-purple);
+    color: var(--ft-purple);
+}
+
+.ft-btn-finish {
+    --bs-btn-padding-y: 14px;
+    --bs-btn-font-size: 16px;
+    --bs-btn-font-weight: 700;
+}
+
+/* Jobb oldali widgetek */
+.ft-history-item {
+    background-color: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--ft-border);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.ft-history-item h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.ft-history-item p {
+    font-size: 12px;
+    color: var(--ft-muted);
+    margin: 0;
+}
+
+.ft-chart {
+    height: 140px;
+}
+
+/* Adattáblák (Edzésnapló, Statisztikák) */
+.ft-table th,
+.ft-table td {
+    padding: 13px 10px;
+    font-size: 14px;
+}
+
+.ft-table th {
+    color: var(--ft-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Statisztikák: heti sávok */
+.ft-bar {
+    --bs-progress-height: 10px;
+    --bs-progress-border-radius: 8px;
+}
+
+/* Gyakorlatok */
+.ft-exercise-card {
+    background: var(--ft-inset);
+    border: 1px solid var(--ft-border);
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.ft-exercise-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.ft-exercise-card p {
+    color: var(--ft-muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 991.98px) {
+    .ft-navbar {
+        padding: 12px 16px;
+    }
+
+    .ft-navbar .navbar-collapse {
+        padding-top: 12px;
+    }
+
+    .ft-container {
+        padding: 20px;
+    }
+}
+
+/* =========================================================
+   Bejelentkezés / regisztráció oldal
+   ========================================================= */
+.ft-auth-page {
+    --bs-body-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0d1537 0%, #0F172A 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.ft-auth-card {
+    background-color: #3c4658;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.ft-auth-tabs .nav-link {
+    border-radius: 0;
+    background-color: #1E293B;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 15px;
+    transition: all 0.3s ease;
+}
+
+.ft-auth-tabs .nav-link.active {
+    background-color: var(--ft-mint);
+    color: #FFFFFF;
+}
+
+.ft-auth-body {
+    padding: 30px 25px;
+}
+
+.ft-auth-card .form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 5px;
+}
+
+.ft-auth-card .form-control {
+    background-color: #FFFFFF;
+    color: #212529;
+    border-color: #CCCCCC;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.ft-auth-card .form-control::placeholder {
+    color: #757575;
+}
+
+.ft-auth-card .form-control:focus {
+    background-color: #FFFFFF;
+    color: #212529;
+    border-color: #1E293B;
+    box-shadow: none;
+}
+
+/* Sikeres regisztráció: Bootstrap "is-valid" állapot, zöld pipával jobbra */
+.ft-auth-card .form-control.is-valid {
+    border-color: var(--ft-mint);
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2300B894' d='M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+}
+
+.ft-auth-submit {
+    --bs-btn-bg: #1E293B;
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--ft-mint);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-active-bg: var(--ft-mint);
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-disabled-bg: #1E293B;
+    --bs-btn-disabled-color: #FFFFFF;
+    --bs-btn-border-width: 0;
+    --bs-btn-border-radius: 6px;
+    --bs-btn-padding-y: 12px;
+    --bs-btn-font-size: 16px;
+    --bs-btn-font-weight: 700;
+}
