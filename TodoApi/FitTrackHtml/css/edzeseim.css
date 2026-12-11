@@ -1,0 +1,81 @@
+/* FitTrack – Edzéseim: sorozatok kipipálása, elvégzett edzések */
+
+.ft-exercise-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.ft-sets-table th {
+    font-size: 12px;
+    color: var(--ft-muted);
+    font-weight: 500;
+    padding: 0 0 10px;
+}
+
+.ft-sets-table td {
+    padding: 8px 0;
+}
+
+.form-control.ft-set-input {
+    width: 70px;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.ft-set-check {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--ft-border);
+    background-color: var(--ft-bg);
+    color: var(--ft-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.ft-set-check:hover {
+    color: var(--ft-text);
+}
+
+.ft-set-check.completed {
+    background-color: var(--ft-mint);
+    border-color: var(--ft-mint);
+    color: #FFFFFF;
+}
+
+.ft-workout-card .card-header-row {
+    border-bottom: 1px solid var(--ft-border);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.ft-badge-today {
+    background: var(--ft-purple-bg);
+    color: #A79BFF;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+}
+
+.ft-done-row {
+    border-top: 1px solid var(--ft-border);
+    padding-top: 16px;
+    margin-top: 4px;
+}
+
+.ft-duration {
+    width: 110px;
+}
+
+.ft-status-done {
+    background: var(--ft-mint-bg);
+    color: var(--ft-mint);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 9px;
+}

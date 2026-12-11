@@ -12,68 +12,50 @@ namespace TodoApi.Controllers;
 public class HtmlController : ControllerBase
 {
 
-[HttpGet("index")]
-public ContentResult IndexFile()
-{
-    return new ContentResult 
-    {
-        
-        ContentType = "text/html",
-        Content = System.IO.File.ReadAllText(@"FitTrackHtml/index.html")
-    };
-    
-}
-[HttpGet("indexstyle.css")]
-public ContentResult IndexFileStyle()
-{return new ContentResult     {
-        ContentType = "text/css",
-        Content = System.IO.File.ReadAllText(@"FitTrackHtml/indexstyle.css")
-    };}
-[HttpGet("index.html")]
-public ContentResult IndexExtensionFile()
-{return new ContentResult     {
-        ContentType = "text/html",
-        Content = System.IO.File.ReadAllText(@"FitTrackHtml/index.html")
-    };}
-[HttpGet("edzesnaplo.html")]
-public ContentResult EdzesnaploFile(){return new ContentResult     {
-        ContentType = "text/html",
-        Content = System.IO.File.ReadAllText(@"FitTrackHtml/edzesnaplo.html")
-    };}
-[HttpGet("edzesnaplostyle.css")]
-public ContentResult EdzesnaplostyleFile(){return new ContentResult     {
-        ContentType = "text/css",
-        Content = System.IO.File.ReadAllText(@"FitTrackHtml/edzesnaplostyle.css")
-    };}
 
-[HttpGet("statisztikak.html")]
-public ContentResult StatisztikakFile(){return new ContentResult     {
-        ContentType = "text/html",
-        Content = System.IO.File.ReadAllText(@"FitTrackHtml/statisztikak.html")
-    };}
-[HttpGet("statisztikakstyle.css")]
-public ContentResult StatisztikaStylekFile(){return new ContentResult     {
-        ContentType = "text/css",
-        Content = System.IO.File.ReadAllText(@"FitTrackHtml/statisztikakstyle.css")
-    };}
-[HttpGet("gyakorlatok.html")]
-public ContentResult GyakorlatokFile(){return new ContentResult     {
-        ContentType = "text/html",
-        Content = System.IO.File.ReadAllText(@"FitTrackHtml/gyakorlatok.html")
-    };}
-[HttpGet("gyakorlatokstyle.css")]
-public ContentResult GyakorlatokStyleFile(){return new ContentResult     {
-        ContentType = "text/css",
-        Content = System.IO.File.ReadAllText(@"FitTrackHtml/gyakorlatokstyle.css")
-    };}
-[HttpGet("login.html")]
-public ContentResult LoginFile(){return new ContentResult     {
-        ContentType = "text/html",
-        Content = System.IO.File.ReadAllText(@"FitTrackHtml/login.html")
-    };}
-[HttpGet("loginstyle.css")]
-public ContentResult LoginStyleFile(){return new ContentResult     {
-        ContentType = "text/css",
-        Content = System.IO.File.ReadAllText(@"FitTrackHtml/loginstyle.css")
-    };}
+[HttpGet("{file}")]
+public IActionResult /*ContentResult*/ getFile(string file)
+{
+    string[] splitted = file.Split(".");
+    string contType="text/css";
+    if(splitted[splitted.Length-1] == "html") contType="text/html"; 
+    if(splitted[splitted.Length-1] == "css") contType="text/css"; 
+    if(splitted[splitted.Length-1] == "js") contType="text/javascript"; 
+    if(splitted[splitted.Length-1] == "png") contType="image/png"; 
+    if(splitted[splitted.Length-1] == "jpg") contType="image/jpeg"; 
+    //Console.WriteLine(file);
+    //Console.WriteLine(Request.Path.Value);
+    Byte[] b = System.IO.File.ReadAllBytes(@"FitTrackHtml/"+file);   // You can use your own method over here.         
+    return File(b, contType);
+    /*return new ContentResult     {
+        ContentType = contType,
+        Content = System.IO.File.ReadAllText(@"FitTrackHtml/"+file)
+    };*/
+    }
+
+}
+
+[Route("/css")]
+public class CssController : ControllerBase
+{
+[HttpGet("{file}")]
+public IActionResult /*ContentResult*/ getFile(string file)
+{
+    string[] splitted = file.Split(".");
+    string contType="text/css";
+    if(splitted[splitted.Length-1] == "html") contType="text/html"; 
+    if(splitted[splitted.Length-1] == "css") contType="text/css"; 
+    if(splitted[splitted.Length-1] == "js") contType="text/javascript"; 
+    if(splitted[splitted.Length-1] == "png") contType="image/png"; 
+    if(splitted[splitted.Length-1] == "jpg") contType="image/jpeg"; 
+    //Console.WriteLine(file);
+    //Console.WriteLine(Request.Path.Value);
+    Byte[] b = System.IO.File.ReadAllBytes(@"FitTrackHtml/css/"+file);   // You can use your own method over here.         
+    return File(b, contType);
+    /*return new ContentResult     {
+        ContentType = contType,
+        Content = System.IO.File.ReadAllText(@"FitTrackHtml/"+file)
+    };*/
+    }
+
 }

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="hu" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edzéseim - FitTrack</title>
+    <link rel="icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/edzeseim.css">
+    <script src="store.js"></script>
+    <script>FT.guard();</script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg ft-navbar">
+        <div class="container-fluid p-0">
+            <a class="navbar-brand ft-logo" href="index.html"><span class="ft-logo-icon">F</span>FitTrack</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Menü megnyitása">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Kezdőlap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tervezo.html">Edzés tervezése</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="edzeseim.html">Edzéseim</a></li>
+                    <li class="nav-item"><a class="nav-link" href="statisztikak.html">Statisztikák</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+                    <a class="btn btn-primary" href="tervezo.html">+ Új edzés</a>
+                    <div class="dropdown">
+                        <button class="ft-avatar border-0 dropdown-toggle-no-caret" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Fiók menü" data-ft-initials>?</button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header" data-ft-name></h6></li>
+                            <li><a class="dropdown-item" href="adatok.html">Adataim</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" data-ft-logout>Kijelentkezés</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container-fluid ft-container">
+        <div>
+            <h1 class="ft-page-title">Edzéseim</h1>
+            <p class="ft-page-subtitle">Pipáld ki a sorozatokat, a végén pedig jelöld elvégzettnek az edzést.</p>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card h-100"><div class="card-body">
+                    <span class="ft-stat-title">Tervezett edzések</span>
+                    <div class="ft-stat-value mt-2" id="sumPlanned">0</div>
+                </div></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100"><div class="card-body">
+                    <span class="ft-stat-title">Elvégzett edzések</span>
+                    <div class="ft-stat-value mt-2" id="sumDone">0</div>
+                </div></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100"><div class="card-body">
+                    <div class="d-flex justify-content-between"><span class="ft-stat-title">Ezen a héten</span><span class="ft-subtext" id="sumWeekText"></span></div>
+                    <div class="ft-stat-value mt-2 mb-2" id="sumWeek">0 / 3</div>
+                    <div class="progress" role="progressbar" aria-label="Heti cél"><div class="progress-bar ft-gradient" id="sumWeekBar" style="width:0%"></div></div>
+                </div></div>
+            </div>
+        </div>
+
+        <div>
+            <ul class="nav nav-pills mb-4 gap-2" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="planned-tab" data-bs-toggle="pill" data-bs-target="#planned-pane" type="button" role="tab" aria-controls="planned-pane" aria-selected="true">Tervezett <span class="badge text-bg-light ms-1" id="badgePlanned">0</span></button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="done-tab" data-bs-toggle="pill" data-bs-target="#done-pane" type="button" role="tab" aria-controls="done-pane" aria-selected="false">Elvégzett <span class="badge text-bg-light ms-1" id="badgeDone">0</span></button>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="planned-pane" role="tabpanel" aria-labelledby="planned-tab" tabindex="0">
+                    <div class="d-flex flex-column gap-4" id="plannedList"></div>
+                </div>
+                <div class="tab-pane fade" id="done-pane" role="tabpanel" aria-labelledby="done-tab" tabindex="0">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table ft-table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>DÁTUM</th>
+                                            <th>EDZÉS</th>
+                                            <th>GYAKORLATOK</th>
+                                            <th>IDŐTARTAM</th>
+                                            <th>MEGMOZGATOTT SÚLY</th>
+                                            <th>STÁTUSZ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="doneRows"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="layout.js"></script>
+    <script src="workouts.js"></script>
+</body>
+
+</html>
